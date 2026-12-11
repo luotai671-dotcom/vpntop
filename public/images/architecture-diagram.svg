@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" fill="none">
+  <rect width="720" height="280" rx="14" fill="#0F1F3D"/>
+  <rect x="36" y="48" width="180" height="184" rx="10" fill="#162B50" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="126" y="84" text-anchor="middle" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="15" font-weight="700">商业VPN架构</text>
+  <text x="126" y="114" text-anchor="middle" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12">TUN/TAP 全局加密隧道</text>
+  <text x="126" y="138" text-anchor="middle" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12">WireGuard / OpenVPN</text>
+  <text x="126" y="162" text-anchor="middle" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12">第三方无日志安全审计</text>
+  <text x="126" y="186" text-anchor="middle" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="12">隐私合规与审计导向</text>
+
+  <rect x="270" y="48" width="180" height="184" rx="10" fill="#0A1628" stroke="#00D2B8" stroke-width="1.5"/>
+  <text x="360" y="84" text-anchor="middle" fill="#00D2B8" font-family="system-ui, sans-serif" font-size="15" font-weight="700">VpnTop 分类边界</text>
+  <text x="360" y="116" text-anchor="middle" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">技术路线独立区分</text>
+  <text x="360" y="142" text-anchor="middle" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">不混淆代理与商业VPN</text>
+  <text x="360" y="168" text-anchor="middle" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">商业推广链接显式披露</text>
+  <text x="360" y="194" text-anchor="middle" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">本站展示顺序非实测排行</text>
+
+  <rect x="504" y="48" width="180" height="184" rx="10" fill="#162B50" stroke="#00D2B8" stroke-width="1.5"/>
+  <text x="594" y="84" text-anchor="middle" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="15" font-weight="700">机场中转节点</text>
+  <text x="594" y="114" text-anchor="middle" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12">应用层代理分流规则</text>
+  <text x="594" y="138" text-anchor="middle" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12">VLESS / Trojan / SS</text>
+  <text x="594" y="162" text-anchor="middle" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12">IEPL / IPLC 跨境专线</text>
+  <text x="594" y="186" text-anchor="middle" fill="#00D2B8" font-family="system-ui, sans-serif" font-size="12">低延迟与流媒体分流</text>
+</svg>

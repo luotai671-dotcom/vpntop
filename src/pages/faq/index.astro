@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TableOfContents from '../../components/TableOfContents.astro';
+import DisclosureBanner from '../../components/DisclosureBanner.astro';
+import { AIRPORT_FAQS } from '../../data/faqData';
+import { ALL_SERVICES } from '../../data/services';
+
+const toc = AIRPORT_FAQS.map((f) => ({
+  id: f.slug,
+  label: f.question,
+}));
+---
+
+<BaseLayout
+  title="VPN与网络代理常见问题 FAQ 30问全解 | VpnTop"
+  description="VpnTop 30 个独立高频问题详尽解答，涵盖 VPN 与代理选型、IEPL/IPLC、VLESS、倍率计算、客户端配置、订阅安全与维权留证。"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: 'VPN常见问题', url: '/faq/' },
+  ]}
+>
+  <div class="container">
+    <div class="page-shell">
+      <TableOfContents title="30问快速索引" items={toc} />
+      <div>
+        <nav aria-label="面包屑导航" style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+          <a href="/">首页</a> / <span>VPN常见问题</span>
+        </nav>
+
+        <div class="section-header">
+          <h1 class="section-title">VPN与网络代理常见问题 FAQ（30 问独立专题）</h1>
+          <span class="section-subtitle">每问均设独立详情页与完整解答</span>
+        </div>
+        <DisclosureBanner variant="disclosure" />
+
+        <div class="cards-grid-2" style="margin-bottom: 2rem;">
+          {AIRPORT_FAQS.map((faq) => (
+            <article class="article-card" id={faq.slug} style="scroll-margin-top: 7.5rem;">
+              <span class="card-tag airport-tag">FAQ #{faq.id}</span>
+              <h2 style="margin: 0.2rem 0; font-size: 1.08rem; color: var(--navy-900);">
+                <a href={`/faq/${faq.slug}/`} style="color: inherit;">{faq.question}</a>
+              </h2>
+              <p style="margin: 0; font-size: 0.9rem; color: var(--text-secondary);">
+                {faq.paragraphs[0]}
+              </p>
+              <div style="margin-top: auto; padding-top: 0.4rem;">
+                <a href={`/faq/${faq.slug}/`} style="font-size: 0.85rem; font-weight: 700;">
+                  查看完整解答（含延伸内链） →
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <section class="content-section">
+          <div class="section-header">
+            <h2 class="section-title">23家品牌档案快捷入口</h2>
+            <a href="/vpn-rankings/" class="section-subtitle">查看综合排行榜 →</a>
+          </div>
+          <div class="article-card" style="flex-direction: row; flex-wrap: wrap; gap: 0.45rem;">
+            {ALL_SERVICES.map((s) => (
+              <a href={s.profileUrl} class="btn btn-ghost" style="padding: 0.3rem 0.6rem; font-size: 0.8rem;">
+                #{s.displayOrder} {s.name}
+              </a>
+            ))}
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,66 @@
+---
+import type { AirportService } from '../data/services';
+
+interface Props {
+  service: AirportService;
+}
+
+const { service } = Astro.props;
+---
+
+<div class="spotlight-card">
+  <div>
+    <span class="spotlight-badge">本站主推品牌 · 展示顺序 #{service.displayOrder}</span>
+    <h3 style="margin: 0 0 0.65rem; font-size: 1.6rem; color: #ffffff;">{service.name}</h3>
+    <p style="margin: 0 0 1.25rem; color: #cbd5e1; font-size: 0.95rem;">
+      作为 VpnTop 本期机场展示序列第 1 位主推品牌，{service.name} 采用 {service.lineType} 传输架构并支持 {service.protocol} 协议，入门月付门槛为 {service.startingPrice}。如需了解详细参数与使用边界，可先查看独立档案或评测入口。
+    </p>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.65rem;">
+      <a
+        href={`/go.html?id=${service.id}`}
+        target="_blank"
+        rel="nofollow sponsored noopener noreferrer"
+        class="btn btn-primary"
+      >
+        前往官网（含优惠码） ↗
+      </a>
+      <a href={service.profileUrl} class="btn btn-outline-light">
+        品牌档案
+      </a>
+      <a href={service.reviewUrl} class="btn btn-outline-light">
+        深度评测
+      </a>
+    </div>
+  </div>
+
+  <div class="spotlight-meta">
+    <div>
+      <span class="meta-label">本站展示顺序</span>
+      <span class="meta-value">第 {service.displayOrder} 位（固定）</span>
+    </div>
+    <div>
+      <span class="meta-label">起步价格</span>
+      <span class="meta-value">{service.startingPrice}</span>
+    </div>
+    <div>
+      <span class="meta-label">传输线路</span>
+      <span class="meta-value">{service.lineType}</span>
+    </div>
+    <div>
+      <span class="meta-label">核心协议</span>
+      <span class="meta-value">{service.protocol}</span>
+    </div>
+    <div>
+      <span class="meta-label">专属优惠码（点击复制）</span>
+      <span class="meta-value">
+        <button type="button" class="coupon-copy-btn" data-copy={service.couponCode} title="点击复制优惠码">
+          {service.couponCode}
+        </button>
+      </span>
+    </div>
+    <div>
+      <span class="meta-label">核验日期</span>
+      <span class="meta-value">{service.lastVerified}</span>
+    </div>
+  </div>
+</div>

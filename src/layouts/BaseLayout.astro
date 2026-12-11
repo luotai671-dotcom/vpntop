@@ -1,0 +1,142 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/tokens.css';
+import '../styles/global.css';
+
+interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+interface Props {
+  title: string;
+  description?: string;
+  currentPath?: string;
+  noindex?: boolean;
+  articleSchema?: {
+    headline: string;
+    description: string;
+    datePublished: string;
+    dateModified?: string;
+  };
+  breadcrumbs?: BreadcrumbItem[];
+}
+
+const {
+  title,
+  description = 'VpnTop Network Research — 独立网络传输研究、商业VPN架构分析与23家机场节点服务数据档案。',
+  currentPath = Astro.url.pathname,
+  noindex = false,
+  articleSchema,
+  breadcrumbs,
+} = Astro.props;
+
+const canonicalUrl = new URL(currentPath, 'https://2027vpntop.click').toString();
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'VpnTop Network Research',
+  alternateName: 'VpnTop',
+  url: 'https://2027vpntop.click',
+  logo: 'https://2027vpntop.click/images/vpntop-brand.svg',
+};
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'VpnTop',
+  alternateName: 'VpnTop Network Research',
+  url: 'https://2027vpntop.click',
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: 'https://2027vpntop.click/search/?q={search_term_string}',
+    'query-input': 'required name=search_term_string',
+  },
+};
+
+const breadcrumbSchema = breadcrumbs
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: breadcrumbs.map((b, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: b.name,
+        item: new URL(b.url, 'https://2027vpntop.click').toString(),
+      })),
+    }
+  : null;
+
+const articleJsonLd = articleSchema
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: articleSchema.headline,
+      description: articleSchema.description,
+      datePublished: articleSchema.datePublished,
+      dateModified: articleSchema.dateModified ?? articleSchema.datePublished,
+      author: {
+        '@type': 'Organization',
+        name: 'VpnTop Network Research',
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: 'VpnTop Network Research',
+        logo: {
+          '@type': 'ImageObject',
+          url: 'https://2027vpntop.click/images/vpntop-brand.svg',
+        },
+      },
+      mainEntityOfPage: canonicalUrl,
+    }
+  : null;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:site_name" content="VpnTop Network Research" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={articleSchema ? 'article' : 'website'} />
+    <meta property="og:url" content={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/images/vpntop-brand.svg" />
+    <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+    {breadcrumbSchema && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />}
+    {articleJsonLd && <script type="application/ld+json" set:html={JSON.stringify(articleJsonLd)} />}
+  </head>
+  <body>
+    <Header currentPath={currentPath} />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+    <script is:inline>
+      document.addEventListener('click', async (e) => {
+        const btn = e.target.closest('.coupon-copy-btn');
+        if (!btn) return;
+        const code = btn.getAttribute('data-copy');
+        if (!code) return;
+        try {
+          await navigator.clipboard.writeText(code);
+        } catch (_) {}
+        const original = btn.textContent;
+        btn.textContent = `已复制 ${code}`;
+        btn.classList.add('is-copied');
+        setTimeout(() => {
+          btn.textContent = original;
+          btn.classList.remove('is-copied');
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>

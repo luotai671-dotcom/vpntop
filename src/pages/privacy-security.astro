@@ -1,0 +1,85 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import DisclosureBanner from '../components/DisclosureBanner.astro';
+import { ALL_SERVICES } from '../data/services';
+
+const articles = await getCollection('articles', ({ data }) => data.cluster === 'research');
+const toc = [
+  { id: 'privacy-checklist', label: '终端隐私自检清单' },
+  { id: 'privacy-articles', label: '隐私安全研究文章' },
+  { id: 'airport-privacy-status', label: '23家机场隐私核验状态' },
+];
+---
+
+<BaseLayout
+  title="网络隐私安全 — 防泄漏与威胁模型 | VpnTop"
+  description="DNS防泄漏、WebRTC防护、IPv6逃逸排查与跨境通信终端安全指南。"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '网络隐私安全', url: '/privacy-security/' },
+  ]}
+>
+  <div class="container">
+    <div class="page-shell">
+      <TableOfContents title="安全目录" items={toc} />
+      <div>
+        <nav aria-label="面包屑导航" style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+          <a href="/">首页</a> / <span>网络隐私安全</span>
+        </nav>
+
+        <div class="section-header">
+          <h1 class="section-title">网络隐私安全</h1>
+          <span class="section-subtitle">防泄漏机制与终端安全实践</span>
+        </div>
+
+        <section class="content-section" id="privacy-checklist">
+          <div class="prose">
+            <h2>跨境访问终端隐私自检清单</h2>
+            <ul>
+              <li>确认浏览器已关闭或限制 WebRTC 真实内网/公网 IP 暴露。</li>
+              <li>在代理客户端中启用 Fake-IP 或加密 DoH 解析，防止本地 ISP DNS 污染与记录。</li>
+              <li>若节点不支持 IPv6 转发，请在客户端路由规则中拦截或禁用 IPv6 流量。</li>
+              <li>重要金融或工作账号务必开启硬件密钥或基于 TOTP 的双因素认证（2FA）。</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="content-section" id="privacy-articles">
+          <div class="cards-grid-2">
+            {articles.map((a) => (
+              <ArticleCard
+                tag={a.data.category}
+                title={a.data.title}
+                description={a.data.description}
+                href={`/articles/${a.id}/`}
+                date={a.data.publishedAt}
+              />
+            ))}
+          </div>
+        </section>
+
+        <section class="content-section" id="airport-privacy-status">
+          <div class="section-header">
+            <h2 class="section-title">23家收录机场品牌隐私与审计状态说明</h2>
+          </div>
+          <DisclosureBanner variant="boundary" />
+          <div class="prose">
+            <p>
+              当前收录的全部 23 家机场品牌均未公开提供第三方无日志安全审计报告，VpnTop 在各品牌独立档案的“真实评测说明”模块均将其审计与日志留存细则标为<strong>待核验</strong>。点击任意品牌查看对应隐私提示：
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.75rem;">
+              {ALL_SERVICES.map((s) => (
+                <a href={s.profileUrl} class="btn btn-ghost" style="padding: 0.28rem 0.6rem; font-size: 0.8rem;">
+                  #{s.displayOrder} {s.name}
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

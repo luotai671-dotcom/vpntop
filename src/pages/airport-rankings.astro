@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import DisclosureBanner from '../components/DisclosureBanner.astro';
+import ComparisonTool from '../components/ComparisonTool.astro';
+import RankingTable from '../components/RankingTable.astro';
+import { ALL_SERVICES } from '../data/services';
+
+const toc = [
+  { id: 'ranking-rules', label: '展示顺序规则说明' },
+  { id: 'interactive-comparison', label: '23家品牌交互对比工具' },
+  { id: 'full-ranking-table', label: '23家机场展示榜' },
+];
+---
+
+<BaseLayout
+  title="VPN及网络代理服务展示顺序与交互对比 — 23家品牌资料库 | VpnTop"
+  description="VpnTop 23家网络代理服务固定展示顺序与交互筛选对比工具，支持按起步价格、线路、VLESS协议与优惠码快速检索。"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: 'VPN排行榜', url: '/vpn-rankings/' },
+    { name: '23家代理服务展示顺序', url: '/airport-rankings/' },
+  ]}
+>
+  <div class="container">
+    <div class="page-shell">
+      <TableOfContents title="展示榜目录" items={toc} />
+      <div>
+        <nav aria-label="面包屑导航" style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+          <a href="/">首页</a> / <a href="/vpn-rankings/">VPN排行榜</a> / <span>23家代理服务展示顺序</span>
+        </nav>
+        <div class="section-header">
+          <h1 class="section-title">VPN及网络代理服务展示顺序（23家品牌资料库）</h1>
+          <span class="section-subtitle">固定数据源驱动 · 支持多维交互筛选</span>
+        </div>
+        <DisclosureBanner variant="disclosure" />
+
+        <section class="content-section" id="ranking-rules">
+          <div class="prose">
+            <h2>本站展示顺序规则说明</h2>
+            <p>
+              本榜单严格读取 <code>src/data/services.json</code> 中的固定 <code>displayOrder</code> 字段：第 1 位（闪电鼠）、第 2 位（大佬云）与第 7 位（极连云）为固定位置；第 3–6 位与第 8–23 位在首次建库时完成一次性排列并固化保存。该顺序属于<strong>本站展示顺序</strong>，不代表第三方权威实测排名。如需了解榜单背后的评估维度，请参阅<a href="/articles/airport-ranking-metrics-guide/">机场推荐排行榜参考指标解析</a>。
+            </p>
+          </div>
+        </section>
+
+        <section class="content-section">
+          <div class="section-header">
+            <h2 class="section-title">23家品牌交互式筛选对比工具</h2>
+            <span class="section-subtitle">手机端支持横向滚动 · 点击优惠码一键复制</span>
+          </div>
+          <ComparisonTool />
+        </section>
+
+        <section class="content-section" id="full-ranking-table">
+          <div class="section-header">
+            <h2 class="section-title">完整固定展示顺序列表</h2>
+          </div>
+          <RankingTable services={ALL_SERVICES} />
+        </section>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

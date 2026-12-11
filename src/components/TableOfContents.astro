@@ -1,0 +1,24 @@
+---
+export interface TocItem {
+  id: string;
+  label: string;
+}
+
+interface Props {
+  title?: string;
+  items: TocItem[];
+}
+
+const { title = '页面目录', items } = Astro.props;
+---
+
+<aside class="sidebar-toc" aria-label={title}>
+  <h2 class="sidebar-toc-title">{title}</h2>
+  <ul class="toc-list">
+    {items.map((item) => (
+      <li>
+        <a href={`#${item.id}`} class="toc-link">{item.label}</a>
+      </li>
+    ))}
+  </ul>
+</aside>

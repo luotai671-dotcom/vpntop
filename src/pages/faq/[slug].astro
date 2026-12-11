@@ -1,0 +1,61 @@
+---
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { AIRPORT_FAQS, type AirportFaqEntry } from '../../data/faqData';
+
+export function getStaticPaths() {
+  return AIRPORT_FAQS.map((faq) => ({
+    params: { slug: faq.slug },
+    props: { faq },
+  }));
+}
+
+interface Props {
+  faq: AirportFaqEntry;
+}
+
+const { faq } = Astro.props;
+
+const prevFaq = AIRPORT_FAQS[(faq.id - 2 + AIRPORT_FAQS.length) % AIRPORT_FAQS.length];
+const nextFaq = AIRPORT_FAQS[faq.id % AIRPORT_FAQS.length];
+
+const toc = [
+  { id: 'faq-answer', label: '详细解答' },
+  { id: 'faq-links', label: '相关专题与上下篇' },
+];
+---
+
+<ArticleLayout
+  title={faq.question}
+  description={faq.summary}
+  category={`机场推荐 FAQ · 第 ${faq.id} 问`}
+  publishedAt="2026-12-10"
+  cluster="airport"
+  toc={toc}
+>
+  <section id="faq-answer">
+    <h2>详细解答</h2>
+    {faq.paragraphs.map((p) => (
+      <p>{p}</p>
+    ))}
+  </section>
+
+  <section id="faq-links">
+    <h2>相关专题与延伸阅读</h2>
+    <ul>
+      {faq.links.map((l) => (
+        <li>
+          <a href={l.href}>{l.label}</a>
+        </li>
+      ))}
+      <li>
+        <a href={`/faq/${prevFaq.slug}/`}>上一问：{prevFaq.question}</a>
+      </li>
+      <li>
+        <a href={`/faq/${nextFaq.slug}/`}>下一问：{nextFaq.question}</a>
+      </li>
+      <li>
+        <a href="/faq/">返回机场推荐 30 问 FAQ 总览</a>
+      </li>
+    </ul>
+  </section>
+</ArticleLayout>

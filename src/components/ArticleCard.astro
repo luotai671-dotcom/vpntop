@@ -1,0 +1,30 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  href: string;
+  tag: string;
+  tagType?: 'vpn' | 'airport' | 'default';
+  date?: string;
+}
+
+const { title, description, href, tag, tagType = 'default', date } = Astro.props;
+---
+
+<article class="article-card">
+  <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
+    <span class:list={['card-tag', { 'vpn-tag': tagType === 'vpn', 'airport-tag': tagType === 'airport' }]}>
+      {tag}
+    </span>
+    {date && <span style="font-size: 0.76rem; color: var(--text-muted);">{date}</span>}
+  </div>
+  <h3 style="margin: 0.15rem 0; font-size: 1.05rem; line-height: 1.4;">
+    <a href={href} style="color: var(--navy-900);">{title}</a>
+  </h3>
+  <p style="margin: 0; font-size: 0.88rem; color: var(--text-secondary); flex: 1;">
+    {description}
+  </p>
+  <div style="margin-top: 0.35rem;">
+    <a href={href} style="font-size: 0.84rem; font-weight: 600;">阅读全文 →</a>
+  </div>
+</article>

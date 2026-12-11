@@ -1,0 +1,159 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import DisclosureBanner from '../components/DisclosureBanner.astro';
+import FeaturedSpotlight from '../components/FeaturedSpotlight.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import { ALL_SERVICES, FEATURED_SERVICE } from '../data/services';
+
+const otherServices = ALL_SERVICES.filter((s) => !s.featured);
+
+const toc = [
+  { id: 'section-a-airports', label: 'A区：23家机场代理服务推荐榜' },
+  { id: 'featured-shandianshu', label: '主推第1名：闪电鼠' },
+  { id: 'remaining-22-brands', label: '第2–23名品牌矩阵（22家）' },
+  { id: 'section-b-vpn-standards', label: 'B区：传统商业VPN评估标准' },
+  { id: 'boundary-comparison', label: '技术边界与待核验说明' },
+];
+---
+
+<BaseLayout
+  title="VpnTop VPN与机场代理服务推荐排行榜 — 23家品牌与商业VPN评估标准 | VpnTop"
+  description="综合整理VPN服务与机场代理服务，提供23家收录品牌固定展示排名、起步价格、VLESS协议、IEPL/IPLC线路、优惠码、深度测评及传统商业VPN评估标准。"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: 'VPN排行榜', url: '/vpn-rankings/' },
+  ]}
+>
+  <div class="container">
+    <div class="page-shell">
+      <TableOfContents title="排行榜目录" items={toc} />
+      <div>
+        <nav aria-label="面包屑导航" style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+          <a href="/">首页</a> / <span>VPN排行榜</span>
+        </nav>
+
+        <div class="section-header" style="flex-direction: column; align-items: flex-start; gap: 0.45rem;">
+          <h1 class="section-title" style="font-size: 1.65rem;">VpnTop VPN与机场代理服务推荐排行榜</h1>
+          <p class="section-subtitle" style="margin: 0; font-size: 0.96rem;">
+            综合整理VPN服务与机场代理服务，提供品牌资料、套餐价格、协议类型、线路信息、深度测评与选购参考。
+          </p>
+        </div>
+
+        <DisclosureBanner variant="boundary" />
+
+        <!-- A区：23家机场代理服务推荐榜 -->
+        <section class="content-section" id="section-a-airports">
+          <div class="section-header">
+            <h2 class="section-title">A区：23家机场代理服务推荐榜</h2>
+            <a href="/airport-rankings/#interactive-comparison" class="section-subtitle">打开交互式筛选对比工具 →</a>
+          </div>
+          <DisclosureBanner variant="disclosure" />
+
+          <div id="featured-shandianshu" style="margin-bottom: 1.5rem; scroll-margin-top: 7.5rem;">
+            <h3 style="margin: 0 0 0.75rem; font-size: 1.1rem; color: var(--navy-900);">
+              主推第一推荐：闪电鼠（固定展示顺序 #1）
+            </h3>
+            <FeaturedSpotlight service={FEATURED_SERVICE} />
+          </div>
+
+          <div id="remaining-22-brands" style="scroll-margin-top: 7.5rem;">
+            <h3 style="margin: 0 0 0.85rem; font-size: 1.1rem; color: var(--navy-900);">
+              第 2–23 名品牌推荐矩阵（共 {otherServices.length} 家 · 统一数据源驱动）
+            </h3>
+            <div class="services-grid">
+              {otherServices.map((service) => (
+                <ServiceCard service={service} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <!-- B区：传统商业VPN评估标准 -->
+        <section class="content-section" id="section-b-vpn-standards">
+          <div class="section-header">
+            <h2 class="section-title">B区：传统商业VPN评估标准</h2>
+            <a href="/vpn-recommend/" class="section-subtitle">进入商业VPN专题 →</a>
+          </div>
+
+          <div class="info-banner" role="note">
+            <strong>严谨核验声明：</strong>
+            以下 8 项指标专用于评估具备独立法人主体与第三方审计报告的传统商业 VPN 服务商。VpnTop <strong>不会</strong>将 A 区中的 23 家机场品牌未经核验地填入这些商业 VPN 审计指标；对于 23 家机场，本站仅展示已提供的 <code>VLESS</code>、<code>IEPL</code>、<code>IPLC专线</code> 等基础资料，其余未提供技术与审计信息均严格标记为<strong>待核验</strong>。
+          </div>
+
+          <div class="table-wrap">
+            <table class="ranking-table">
+              <thead>
+                <tr>
+                  <th>商业VPN评估指标</th>
+                  <th>权重定位</th>
+                  <th>核心核验标准</th>
+                  <th>23家机场品牌对应状态</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>无日志政策（No-Logs）</strong></td>
+                  <td>核心门槛</td>
+                  <td>服务条款明确承诺不记录源 IP、访问域名与会话时间戳</td>
+                  <td>待核验（缺乏外部审计背书）</td>
+                </tr>
+                <tr>
+                  <td><strong>独立安全审计</strong></td>
+                  <td>核心门槛</td>
+                  <td>由 PwC、Deloitte、Cure53 等第三方安全机构出具公开审计报告</td>
+                  <td>待核验（未提供独立审计报告）</td>
+                </tr>
+                <tr>
+                  <td><strong>WireGuard 协议</strong></td>
+                  <td>高优先级</td>
+                  <td>Linux 内核态原生支持、ChaCha20-Poly1305 现代密码学与快速漫游</td>
+                  <td>已收录机场均以 VLESS 为主</td>
+                </tr>
+                <tr>
+                  <td><strong>OpenVPN 协议</strong></td>
+                  <td>高优先级</td>
+                  <td>支持 UDP/TCP 443 端口穿透及 DCO 内核数据通道卸载</td>
+                  <td>待核验（未提供 OpenVPN 资料）</td>
+                </tr>
+                <tr>
+                  <td><strong>IKEv2 / IPsec 协议</strong></td>
+                  <td>标准支持</td>
+                  <td>原生支持 iOS/macOS 移动跨网漫游（MOBIKE）</td>
+                  <td>待核验（未提供 IKEv2 资料）</td>
+                </tr>
+                <tr>
+                  <td><strong>Kill Switch 断网保护</strong></td>
+                  <td>基础必备</td>
+                  <td>加密隧道意外中断时立即阻断系统明文流量逃逸</td>
+                  <td>取决于用户所选第三方代理客户端</td>
+                </tr>
+                <tr>
+                  <td><strong>DNS 泄漏保护</strong></td>
+                  <td>基础必备</td>
+                  <td>隧道内接管全部 IPv4/IPv6 DNS 解析请求，防止本地 ISP 嗅探</td>
+                  <td>需在客户端手动开启 Fake-IP / DoH</td>
+                </tr>
+                <tr>
+                  <td><strong>RAM-Only 服务器架构</strong></td>
+                  <td>安全加分</td>
+                  <td>纯内存无硬盘运行，断电或重启即自动清空系统会话状态</td>
+                  <td>待核验（未公开服务器硬件架构）</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="content-section" id="boundary-comparison">
+          <div class="prose">
+            <h2>技术边界与延伸阅读</h2>
+            <p>
+              如果您希望进一步对比商业 VPN 与机场中转服务在协议栈与合规体系上的差异，可阅读<a href="/articles/vpn-vs-airport-architecture/">商业VPN与机场中转服务底层架构解析</a>，或前往<a href="/pricing/">价格对比页面</a>与<a href="/airports/">23家机场品牌档案</a>查看详细参数。
+            </p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

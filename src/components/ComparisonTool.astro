@@ -1,0 +1,223 @@
+---
+import { ALL_SERVICES } from '../data/services';
+---
+
+<section class="comparison-tool" id="interactive-comparison">
+  <div class="filter-bar">
+    <div class="filter-group">
+      <label for="filter-search">品牌搜索</label>
+      <input
+        id="filter-search"
+        type="search"
+        placeholder="输入品牌名，如：闪电鼠"
+        class="filter-control"
+      />
+    </div>
+
+    <div class="filter-group">
+      <label for="filter-price">起步价格</label>
+      <select id="filter-price" class="filter-control">
+        <option value="all">全部价格</option>
+        <option value="0-10">10元/月及以下</option>
+        <option value="11-18">11–18元/月</option>
+        <option value="19-24">19–24元/月</option>
+        <option value="25+">25元/月及以上</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="filter-line">线路类型</label>
+      <select id="filter-line" class="filter-control">
+        <option value="all">全部线路</option>
+        <option value="IEPL+内网专线">IEPL+内网专线</option>
+        <option value="内网专线+IEPL">内网专线+IEPL</option>
+        <option value="IEPL">IEPL</option>
+        <option value="IPLC专线">IPLC专线</option>
+        <option value="未提供">未提供</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="filter-protocol">协议</label>
+      <select id="filter-protocol" class="filter-control">
+        <option value="all">全部协议</option>
+        <option value="VLESS">VLESS</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="filter-coupon">优惠码</label>
+      <select id="filter-coupon" class="filter-control">
+        <option value="all">全部</option>
+        <option value="has">有优惠码</option>
+        <option value="none">无优惠码</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="filter-rank">展示排名</label>
+      <select id="filter-rank" class="filter-control">
+        <option value="all">全部 (1–23)</option>
+        <option value="1-2">第 1–2 名（固定头部）</option>
+        <option value="3-6">第 3–6 名</option>
+        <option value="7">第 7 名（固定）</option>
+        <option value="8-23">第 8–23 名</option>
+      </select>
+    </div>
+  </div>
+
+  <div style="display: flex; justify-content: space-between; align-items: center; margin: 0.75rem 0; font-size: 0.88rem; color: var(--text-muted);">
+    <span>当前匹配：<strong id="comparison-count" style="color: var(--navy-900);">{ALL_SERVICES.length}</strong> / 23 家品牌</span>
+    <button type="button" id="filter-reset" class="btn btn-ghost" style="padding: 0.3rem 0.7rem; font-size: 0.8rem;">
+      重置筛选
+    </button>
+  </div>
+
+  <div class="table-wrap">
+    <table class="ranking-table" id="comparison-table">
+      <thead>
+        <tr>
+          <th>品牌</th>
+          <th>展示顺序</th>
+          <th>起步价格</th>
+          <th>线路类型</th>
+          <th>协议</th>
+          <th>优惠码（点击复制）</th>
+          <th>品牌档案</th>
+          <th>深度评测</th>
+          <th>官方入口</th>
+        </tr>
+      </thead>
+      <tbody>
+        {ALL_SERVICES.map((s) => {
+          const priceNum = parseInt(s.startingPrice, 10) || 0;
+          return (
+            <tr
+              class="comparison-row"
+              data-name={s.name.toLowerCase()}
+              data-price={priceNum}
+              data-line={s.lineType}
+              data-protocol={s.protocol}
+              data-has-coupon={s.couponCode !== '无' ? 'has' : 'none'}
+              data-rank={s.displayOrder}
+            >
+              <td>
+                <a href={s.profileUrl} style="font-weight: 700; color: var(--navy-900);">
+                  {s.name}
+                </a>
+                {s.featured && (
+                  <span style="margin-left: 0.35rem; font-size: 0.72rem; color: var(--teal-700); font-weight: 700;">
+                    [主推]
+                  </span>
+                )}
+              </td>
+              <td>
+                <span class:list={['rank-pill', { 'top-rank': s.displayOrder <= 2 }]}>
+                  #{s.displayOrder}
+                </span>
+              </td>
+              <td>{s.startingPrice}</td>
+              <td>{s.lineType}</td>
+              <td><code>{s.protocol}</code></td>
+              <td>
+                {s.couponCode === '无' ? (
+                  <span style="color: var(--text-muted);">无</span>
+                ) : (
+                  <button
+                    type="button"
+                    class="coupon-copy-btn"
+                    data-copy={s.couponCode}
+                    title="点击复制优惠码"
+                  >
+                    {s.couponCode}
+                  </button>
+                )}
+              </td>
+              <td><a href={s.profileUrl}>品牌档案</a></td>
+              <td><a href={s.reviewUrl}>深度评测</a></td>
+              <td>
+                <a
+                  href={`/go.html?id=${s.id}`}
+                  target="_blank"
+                  rel="nofollow sponsored noopener noreferrer"
+                  class="btn btn-primary"
+                  style="padding: 0.28rem 0.65rem; font-size: 0.78rem;"
+                >
+                  官方入口 ↗
+                </a>
+              </td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    const searchEl = document.getElementById('filter-search');
+    const priceEl = document.getElementById('filter-price');
+    const lineEl = document.getElementById('filter-line');
+    const protoEl = document.getElementById('filter-protocol');
+    const couponEl = document.getElementById('filter-coupon');
+    const rankEl = document.getElementById('filter-rank');
+    const resetEl = document.getElementById('filter-reset');
+    const countEl = document.getElementById('comparison-count');
+    const rows = Array.from(document.querySelectorAll('.comparison-row'));
+
+    function applyFilters() {
+      const q = (searchEl?.value || '').trim().toLowerCase();
+      const price = priceEl?.value || 'all';
+      const line = lineEl?.value || 'all';
+      const proto = protoEl?.value || 'all';
+      const coupon = couponEl?.value || 'all';
+      const rank = rankEl?.value || 'all';
+
+      let visible = 0;
+      for (const row of rows) {
+        const rName = row.dataset.name || '';
+        const rPrice = Number(row.dataset.price || 0);
+        const rLine = row.dataset.line || '';
+        const rProto = row.dataset.protocol || '';
+        const rCoupon = row.dataset.hasCoupon || '';
+        const rRank = Number(row.dataset.rank || 0);
+
+        let ok = true;
+        if (q && !rName.includes(q)) ok = false;
+        if (price === '0-10' && rPrice > 10) ok = false;
+        if (price === '11-18' && (rPrice < 11 || rPrice > 18)) ok = false;
+        if (price === '19-24' && (rPrice < 19 || rPrice > 24)) ok = false;
+        if (price === '25+' && rPrice < 25) ok = false;
+        if (line !== 'all' && rLine !== line) ok = false;
+        if (proto !== 'all' && rProto !== proto) ok = false;
+        if (coupon !== 'all' && rCoupon !== coupon) ok = false;
+        if (rank === '1-2' && rRank > 2) ok = false;
+        if (rank === '3-6' && (rRank < 3 || rRank > 6)) ok = false;
+        if (rank === '7' && rRank !== 7) ok = false;
+        if (rank === '8-23' && rRank < 8) ok = false;
+
+        row.style.display = ok ? '' : 'none';
+        if (ok) visible++;
+      }
+      if (countEl) countEl.textContent = String(visible);
+    }
+
+    [searchEl, priceEl, lineEl, protoEl, couponEl, rankEl].forEach((el) => {
+      if (el) el.addEventListener('input', applyFilters);
+      if (el) el.addEventListener('change', applyFilters);
+    });
+
+    if (resetEl) {
+      resetEl.addEventListener('click', () => {
+        if (searchEl) searchEl.value = '';
+        if (priceEl) priceEl.value = 'all';
+        if (lineEl) lineEl.value = 'all';
+        if (protoEl) protoEl.value = 'all';
+        if (couponEl) couponEl.value = 'all';
+        if (rankEl) rankEl.value = 'all';
+        applyFilters();
+      });
+    }
+  })();
+</script>

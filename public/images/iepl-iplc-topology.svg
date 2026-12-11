@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" fill="none">
+  <rect width="720" height="260" rx="14" fill="#0A1628"/>
+  <rect x="24" y="42" width="140" height="176" rx="10" fill="#162B50" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="94" y="82" text-anchor="middle" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="14" font-weight="700">用户终端</text>
+  <text x="94" y="108" text-anchor="middle" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">Windows / macOS</text>
+  <text x="94" y="128" text-anchor="middle" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">iOS / Android</text>
+  <text x="94" y="158" text-anchor="middle" fill="#00D2B8" font-family="system-ui, sans-serif" font-size="11">VLESS + TLS 封装</text>
+
+  <rect x="210" y="42" width="140" height="176" rx="10" fill="#0F1F3D" stroke="#00D2B8" stroke-width="1.5"/>
+  <text x="280" y="82" text-anchor="middle" fill="#00D2B8" font-family="system-ui, sans-serif" font-size="14" font-weight="700">国内入口 BGP</text>
+  <text x="280" y="108" text-anchor="middle" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="11">三网多线接入</text>
+  <text x="280" y="128" text-anchor="middle" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="11">内网专线调度</text>
+  <text x="280" y="158" text-anchor="middle" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">避开公网国际拥塞</text>
+
+  <rect x="396" y="42" width="140" height="176" rx="10" fill="#0F1F3D" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="466" y="82" text-anchor="middle" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="14" font-weight="700">IEPL / IPLC</text>
+  <text x="466" y="108" text-anchor="middle" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="11">跨境二层/点对点</text>
+  <text x="466" y="128" text-anchor="middle" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="11">低抖动专线通道</text>
+  <text x="466" y="158" text-anchor="middle" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">实际体验仍取决于</text>
+  <text x="466" y="176" text-anchor="middle" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">带宽冗余与负载</text>
+
+  <rect x="582" y="42" width="114" height="176" rx="10" fill="#162B50" stroke="#00D2B8" stroke-width="1.5"/>
+  <text x="639" y="82" text-anchor="middle" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="14" font-weight="700">海外落地</text>
+  <text x="639" y="108" text-anchor="middle" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">HK / JP / SG</text>
+  <text x="639" y="128" text-anchor="middle" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">US / EU 节点</text>
+  <text x="639" y="158" text-anchor="middle" fill="#00D2B8" font-family="system-ui, sans-serif" font-size="11">目标服务出口</text>
+
+  <path d="M164 130H210M350 130H396M536 130H582" stroke="#00D2B8" stroke-width="2.5" stroke-dasharray="4 3"/>
+  <text x="360" y="242" text-anchor="middle" fill="#64748B" font-family="system-ui, sans-serif" font-size="11">VpnTop 原创技术示意图 · 仅展示通用专线逻辑，不代表任何品牌实测拓扑</text>
+</svg>

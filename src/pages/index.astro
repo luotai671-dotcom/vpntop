@@ -1,0 +1,328 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import DisclosureBanner from '../components/DisclosureBanner.astro';
+import FeaturedSpotlight from '../components/FeaturedSpotlight.astro';
+import RankingTable from '../components/RankingTable.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import { ALL_SERVICES, FEATURED_SERVICE } from '../data/services';
+
+interface HomeSection {
+  id: string;
+  title: string;
+  hubUrl: string;
+  hubLabel: string;
+  body: string[];
+  cards: {
+    tag: string;
+    tagType?: 'vpn' | 'airport' | 'default';
+    title: string;
+    description: string;
+    href: string;
+  }[];
+}
+
+const HOME_SECTIONS: HomeSection[] = [
+  {
+    id: 'sec-01-vpn-overview',
+    title: '01. VPN推荐总览',
+    hubUrl: '/vpn-recommend/',
+    hubLabel: '进入VPN推荐专题',
+    body: [
+      '在挑选加密网络工具时，首先要区分“具备独立第三方无日志审计与系统级 TUN 加密隧道的商业 VPN”和“基于 VLESS 等应用层协议的代理中转服务”。前者侧重跨国办公合规、公共 Wi-Fi 防嗅探与隐私审计透明度；后者侧重规则分流与跨境专线低延迟访问。',
+      'VpnTop 坚持以真实可核验的工程指标建立推荐体系，不将未验证服务包装为审计通过的商业 VPN，也不编造任何主观跑分成绩。'
+    ],
+    cards: [
+      { tag: 'VPN推荐指南', tagType: 'vpn', title: '独立审计商业VPN评估标准与推荐方法论', description: '从司法管辖区、RAM-Only 纯内存架构到第三方安全审计报告，建立客观评估基线。', href: '/articles/commercial-vpn-selection-guide/' },
+      { tag: '使用场景选型', tagType: 'vpn', title: '不同使用场景的VPN选择：远程办公与防嗅探指南', description: '围绕远程办公、公共 Wi-Fi 防护、多设备家庭与跨境研究拆解选型模型。', href: '/articles/vpn-selection-by-use-case/' },
+      { tag: '合规核验', tagType: 'vpn', title: '2027 商业 VPN 独立安全审计与无日志验证标准', description: '解析 PwC、Deloitte 与 Cure53 等第三方审计报告的重点核查字段。', href: '/topics/2027-vpn-audit-criteria/' },
+    ]
+  },
+  {
+    id: 'sec-02-vpn-rankings',
+    title: '02. VPN品牌排行榜（含23家网络代理服务资料库）',
+    hubUrl: '/vpn-rankings/',
+    hubLabel: '查看VPN排行榜与评估标准',
+    body: [
+      '本板块整合展示 VpnTop 收录的 23 家网络代理服务品牌固定展示顺序（第 1 名闪电鼠主推、第 2 名大佬云、第 7 名极连云固定，其余位次在建库时固化写入 services.json），并与传统商业 VPN 8 项安全评估标准严格区隔。',
+      '所有品牌卡片均直接读取同一数据源，点击品牌名称可进入独立档案页，点击深度评测可查看 3,600+ 字客观分析，点击优惠码支持一键复制。'
+    ],
+    cards: [
+      { tag: 'VPN排行榜', tagType: 'vpn', title: 'VpnTop VPN与机场代理服务推荐排行榜（A/B双区）', description: 'A区展示23家收录代理服务，B区保留无日志审计、WireGuard与RAM-Only商业VPN评估标准。', href: '/vpn-rankings/' },
+      { tag: '排行权重模型', tagType: 'vpn', title: '商业 VPN 排行榜权重模型：安全审计与稳定性如何打分', description: '拆解商业 VPN 榜单的五大核心评估指标与权重逻辑。', href: '/topics/vpn-ranking-methodology/' },
+      { tag: '交互对比工具', tagType: 'airport', title: '23家收录品牌交互式筛选对比工具', description: '支持按起步价格、线路类型、VLESS协议、优惠码与展示顺序实时过滤。', href: '/airport-rankings/#interactive-comparison' },
+    ]
+  },
+  {
+    id: 'sec-03-vpn-reviews',
+    title: '03. VPN深度评测',
+    hubUrl: '/vpn-reviews/',
+    hubLabel: '进入VPN深度评测中心',
+    body: [
+      '严谨的 VPN 深度评测应当检验客户端数字签名、Kill Switch 断网保护响应、拆分隧道稳定性以及 IPv4/IPv6 与 DNS 防泄漏表现。对于 23 家网络代理品牌，VpnTop 则逐一建立了独立评测页面，严格区分“已核验基础资料”与“待核验运行参数”。'
+    ],
+    cards: [
+      { tag: 'Kill Switch测试', tagType: 'vpn', title: '商业 VPN 断网保护（Kill Switch）实战验证方法', description: '实操验证底层网络意外断开时客户端是否真正阻断明文流量逃逸。', href: '/topics/vpn-client-killswitch-testing/' },
+      { tag: '开源审计', tagType: 'vpn', title: '开源 VPN 客户端与闭源客户端安全性对比测评', description: '分析代码开源、可复现构建与第三方渗透测试对终端安全的意义。', href: '/topics/vpn-open-source-client-audit/' },
+      { tag: '23家评测索引', tagType: 'airport', title: '23家收录代理品牌独立深度评测索引', description: '汇总闪电鼠、大佬云、云界线、极连云等全部 23 家品牌的独立深度分析。', href: '/vpn-reviews/#airport-23-reviews' },
+    ]
+  },
+  {
+    id: 'sec-04-vpn-comparison',
+    title: '04. VPN服务商横向对比',
+    hubUrl: '/topics/vpn-protocol-comparison-matrix/',
+    hubLabel: '查看横向对比框架',
+    body: [
+      '横向对比不能只看宣传节点数或表面价格，必须把司法管辖区透明度、无日志审计频次、RAM-Only 硬件架构、核心协议支持度以及商业 VPN 与代理服务的架构差异放在同一标尺下逐项核验。'
+    ],
+    cards: [
+      { tag: '横向对比', tagType: 'vpn', title: 'VPN服务商横向对比：审计透明度、协议与多端支持维度详解', description: '提供可直接填表对比的五大核心维度与核验模板。', href: '/articles/vpn-provider-comparison-framework/' },
+      { tag: '架构边界', tagType: 'vpn', title: '商业VPN与代理中转服务的底层架构与安全边界解析', description: '清晰对比 TUN 全局加密隧道与应用层 Rule-set 分流代理的差异。', href: '/articles/vpn-vs-airport-architecture/' },
+      { tag: '双重加密', tagType: 'vpn', title: '单跳加密隧道与双重 VPN（Multi-Hop）性能与隐私权衡', description: '分析高敏场景与日常带宽消耗之间的取舍标准。', href: '/topics/vpn-multi-hop-vs-single-hop/' },
+    ]
+  },
+  {
+    id: 'sec-05-vpn-pricing',
+    title: '05. VPN价格与套餐分析',
+    hubUrl: '/pricing/',
+    hubLabel: '查看完整价格对比表',
+    body: [
+      '国际商业 VPN 常见“首年折扣 + 次年自动续费高额原价”的定价策略，且不限月度总流量；而 23 家网络代理服务则以 8–30 元/月的阶梯流量套餐为主。合理规划预算需要同步核算设备并发数、节点流量倍率与退款条款。'
+    ],
+    cards: [
+      { tag: '资费模型', tagType: 'vpn', title: '商业VPN与代理节点套餐价格对比及选型预算模型', description: '横向拆解商业VPN年付折算成本与23家代理服务月付起步价位。', href: '/articles/pricing-cost-comparison/' },
+      { tag: '续费防坑', tagType: 'vpn', title: '商业 VPN 首年低价与次年自动续费原价机制解析', description: '识别自动续费涨价周期，掌握取消自动扣费与 30 天退款核验方法。', href: '/topics/vpn-subscription-renewal-trap/' },
+      { tag: '流量倍率', tagType: 'airport', title: '套餐流量倍率如何计算：0.5x、1x 与 2x 真实额度换算', description: '用简单公式核算标称月流量与不同倍率节点下的实际可用额度。', href: '/articles/airport-traffic-multiplier-calculation/' },
+    ]
+  },
+  {
+    id: 'sec-06-vpn-stability',
+    title: '06. VPN连接稳定性分析',
+    hubUrl: '/troubleshooting/',
+    hubLabel: '进入稳定性与排障中心',
+    body: [
+      '影响连接稳定性的核心工程因素包括协议在 Wi-Fi 与 5G 切换时的漫游重连机制（如 WireGuard 无状态漫游与 IKEv2 MOBIKE）、运营商晚高峰国际出口拥塞情况、以及国内中转入口或 IEPL/IPLC 专线的冗余调度能力。'
+    ],
+    cards: [
+      { tag: '三网测试', tagType: 'vpn', title: '电信、联通、移动三网环境下如何自行复现代理线路评测结论', description: '提供多运营商晚高峰稳定率与丢包率的实操对照记录方案。', href: '/topics/airport-multi-isp-testing-guide/' },
+      { tag: '移动漫游', tagType: 'vpn', title: 'IKEv2/IPsec 协议在移动端 Wi-Fi 与 5G 切换中的表现分析', description: '解析 MOBIKE 扩展如何保持移动设备跨基站不断连会话。', href: '/topics/ikev2-mobile-roaming-analysis/' },
+      { tag: '专线研究', tagType: 'airport', title: 'IEPL 和 IPLC 线路有什么区别？', description: '从二层以太网透传与点对点物理电路视角解析专线稳定性与并发限制。', href: '/articles/iepl-vs-iplc-line-differences/' },
+    ]
+  },
+  {
+    id: 'sec-07-vpn-speed',
+    title: '07. VPN速度与延迟评测',
+    hubUrl: '/vpn-research/',
+    hubLabel: '查看速度评测方法',
+    body: [
+      '开启 VPN 后的实际吞吐量与延迟不仅取决于服务器带宽，还受限于协议加解密开销（AES-NI / ChaCha20）、报文头膨胀引发的 MTU 分片、以及本地网络到远端节点的物理光缆路由跳数。VpnTop 提供可复现的测速与个人台账记录方法。'
+    ],
+    cards: [
+      { tag: '测速方法', tagType: 'vpn', title: 'VPN 连接速度如何科学测试：吞吐量、TTFB 与抖动指标详解', description: '建立排除本地缓存干扰的多时段客观测速记录方法。', href: '/topics/vpn-speed-test-methodology/' },
+      { tag: '降速原因', tagType: 'vpn', title: '为什么开启 VPN 后网速会下降：协议封装开销与路由绕路解析', description: '量化不同加密协议的报文头开销与跨洲物理光缆延迟基线。', href: '/topics/vpn-bandwidth-overhead-factors/' },
+      { tag: '自建台账', tagType: 'default', title: '如何建立自己的服务连接评测记录台账', description: '用本地晚高峰真实数据替代网络上的静态测速截图。', href: '/articles/build-personal-airport-benchmark-log/' },
+    ]
+  },
+  {
+    id: 'sec-08-vpn-protocols',
+    title: '08. VPN协议技术研究',
+    hubUrl: '/vpn-research/',
+    hubLabel: '进入协议技术实验室',
+    body: [
+      '现代加密传输体系涵盖内核态高速协议 WireGuard、高兼容企业穿透协议 OpenVPN（UDP/TCP 443）、移动端漫游协议 IKEv2，以及在应用层广泛应用的轻量无状态协议 VLESS（配合 TLS 1.3 与 Reality）。'
+    ],
+    cards: [
+      { tag: '加密机制', tagType: 'vpn', title: 'VPN加密与传输机制详解：对称加密、密钥协商与TUN隧道封装', description: '深入剖析前向保密密钥交换、AEAD 加密与虚拟网卡封装流程。', href: '/articles/vpn-encryption-and-tunnel-mechanisms/' },
+      { tag: '协议对比', tagType: 'vpn', title: 'WireGuard、VLESS 与 IEPL/IPLC 专线传输机制深度对比', description: '从密码学开销、内核态性能与无状态代理头对比主流技术路线。', href: '/articles/wireguard-vless-reality-analysis/' },
+      { tag: 'OpenVPN专题', tagType: 'vpn', title: 'OpenVPN UDP 模式与 TCP 443 端口穿透场景对比', description: '分析严格防火墙下如何利用 TCP 443 提升连接成功率。', href: '/topics/openvpn-udp-vs-tcp-443/' },
+    ]
+  },
+  {
+    id: 'sec-09-vpn-privacy',
+    title: '09. VPN隐私保护指南',
+    hubUrl: '/privacy-security/',
+    hubLabel: '进入安全与隐私中心',
+    body: [
+      '链路加密并不等于绝对安全。本地运营商 DNS 抢答泄漏、浏览器 WebRTC 暴露真实内网/公网 IP、IPv6 双栈逃逸以及“伪无日志”条款，都是日常使用中必须主动核验的隐私盲区。'
+    ],
+    cards: [
+      { tag: '无日志核验', tagType: 'vpn', title: 'VPN无日志政策如何核验：第三方审计报告与RAM-Only架构拆解', description: '逐条识别隐私条款陷阱，确认独立安全审计与无盘服务器效力。', href: '/articles/vpn-no-logs-audit-verification/' },
+      { tag: 'Kill Switch', tagType: 'vpn', title: 'Kill Switch断网保护原理与公共Wi-Fi安全实战指南', description: '防范机场、酒店公共无线网络下的 ARP 欺骗与隧道断开逃逸。', href: '/articles/vpn-kill-switch-and-public-wifi-safety/' },
+      { tag: '防泄漏检测', tagType: 'vpn', title: 'DNS 防泄漏、WebRTC 防护与跨境通信隐私加固指南', description: '排查 Fake-IP、DoH 加密解析与 IPv6 双栈流量逃逸隐患。', href: '/articles/dns-webrtc-leak-prevention/' },
+    ]
+  },
+  {
+    id: 'sec-10-windows-vpn',
+    title: '10. Windows VPN教程',
+    hubUrl: '/tutorials/windows-vpn/',
+    hubLabel: '查看Windows教程',
+    body: [
+      'Windows 10/11 平台同时支持商业 VPN 原生客户端（Wintun 驱动）以及基于 Mihomo / Xray-core 的开源分流客户端。配置时需特别注意数字签名核验、TUN 虚拟网卡权限与退出软件时的系统代理还原。'
+    ],
+    cards: [
+      { tag: 'Windows VPN', tagType: 'vpn', title: 'Windows VPN教程：标准商业 VPN 与 WireGuard 客户端安装配置', description: '涵盖 Wintun 驱动安装、Kill Switch 开启与 MTU 调优步骤。', href: '/tutorials/windows-vpn/' },
+      { tag: 'Windows Clash', tagType: 'airport', title: 'Windows Clash教程：基于 Mihomo 内核的订阅导入与规则分流', description: '详解 Clash Verge Rev 安装、YAML 订阅导入与 TUN 模式切换。', href: '/tutorials/windows-clash/' },
+      { tag: '模式对比', tagType: 'default', title: '系统代理（System Proxy）与 TUN 模式深度对比及切换时机', description: '理解何时仅需系统代理，何时必须开启虚拟网卡接管命令行流量。', href: '/topics/system-proxy-vs-tun-mode/' },
+    ]
+  },
+  {
+    id: 'sec-11-ios-vpn',
+    title: '11. iOS VPN教程',
+    hubUrl: '/tutorials/ios-vpn/',
+    hubLabel: '查看iOS教程',
+    body: [
+      'iPhone 与 iPad 通过系统级 Network Extension 管理 VPN 连接。无论使用商业 VPN 原生端还是 Shadowrocket（小火箭）等正版工具，都应遵守“仅在 App Store 切换个人外区账号、切勿登录他人 iCloud”的安全红线。'
+    ],
+    cards: [
+      { tag: 'iOS VPN', tagType: 'vpn', title: 'iOS VPN教程：iPhone 与 iPad 系统级 VPN 配置及外区应用获取', description: '讲解 NEVPNManager 授权、按需连接与 Wi-Fi/5G 切换防断连。', href: '/tutorials/ios-vpn/' },
+      { tag: 'Shadowrocket', tagType: 'airport', title: 'Shadowrocket小火箭教程：iOS 订阅导入、分流规则与 VLESS 配置', description: '详解“配置（Config）”规则分流模式与连通性测试方法。', href: '/tutorials/shadowrocket/' },
+      { tag: '多平台总览', tagType: 'default', title: 'Windows、macOS、iOS 与 Android 客户端选型对照表', description: '快速匹配不同操作系统下最稳妥的正规与开源客户端。', href: '/topics/client-selection-by-os/' },
+    ]
+  },
+  {
+    id: 'sec-12-android-vpn',
+    title: '12. Android VPN教程',
+    hubUrl: '/tutorials/android-vpn/',
+    hubLabel: '查看Android教程',
+    body: [
+      'Android 平台依托原生 VpnService 接口支持“始终开启的 VPN”与“分应用代理（App Bypass）”。针对国产定制安卓系统（MIUI/ColorOS/OriginOS），务必关闭电池优化后台限制以防止锁屏断流。'
+    ],
+    cards: [
+      { tag: 'Android VPN', tagType: 'vpn', title: 'Android VPN教程：商业 VPN 配置、分应用代理与后台保活指南', description: '详解系统级阻断未通过 VPN 连接设置与国产安卓省电白名单。', href: '/tutorials/android-vpn/' },
+      { tag: 'v2rayNG', tagType: 'airport', title: 'v2rayNG教程：Android 开源轻量级 VLESS 客户端安装与路由设置', description: '手把手配置订阅分组与“绕过局域网及大陆地址”预定义规则。', href: '/tutorials/v2rayng/' },
+      { tag: 'Clash Meta', tagType: 'airport', title: 'Clash Meta教程：Mihomo 内核客户端安装、VLESS 支持与覆写', description: '掌握多平台 Mihomo 内核客户端对 VLESS/Reality 的完整配置。', href: '/tutorials/clash-meta/' },
+    ]
+  },
+  {
+    id: 'sec-13-macos-vpn',
+    title: '13. macOS VPN教程',
+    hubUrl: '/tutorials/macos-vpn/',
+    hubLabel: '查看macOS教程',
+    body: [
+      'Apple Silicon（M1–M4）与 Intel Mac 用户应优先选择原生 Universal/arm64 客户端，并在“系统设置 → 隐私与安全性”中按规范授权网络扩展，同时兼顾 AirDrop 局域网直连与合盖休眠自动重连。'
+    ],
+    cards: [
+      { tag: 'macOS VPN', tagType: 'vpn', title: 'macOS VPN教程：Apple Silicon 与 Intel Mac 客户端权限与防泄漏', description: '涵盖网络扩展授权、mDNSResponder DNS 接管与 iCloud 冲突排查。', href: '/tutorials/macos-vpn/' },
+      { tag: '路由器网关', tagType: 'default', title: '路由器VPN教程：OpenWrt、Merlin 梅林固件全屋网关部署规划', description: '面向苹果电视盒子、游戏主机等无法装 App 设备的家庭网关方案。', href: '/tutorials/router-vpn/' },
+      { tag: '规则库维护', tagType: 'default', title: 'GeoSite 与 GeoIP 分流规则库更新维护与自定义直连清单', description: '保持规则库实时更新以确保国内应用流畅直连。', href: '/topics/geosite-geoip-ruleset-maintenance/' },
+    ]
+  },
+  {
+    id: 'sec-14-troubleshooting',
+    title: '14. VPN常见故障排查',
+    hubUrl: '/troubleshooting/',
+    hubLabel: '进入故障排查中心',
+    body: [
+      '超过半数的“突然全部节点超时”或“网页打不开”并非服务商跑路，而是源于本地系统时钟误差超过 30 秒导致 TLS 握手失败、DNS 污染、端口冲突或旧订阅缓存未更新。按四步 SOP 即可快速定位修复。'
+    ],
+    cards: [
+      { tag: '连接排查', tagType: 'vpn', title: '连接不稳定四步标准化排查手册', description: '覆盖系统时钟、订阅更新、DNS 解析与节点切换全流程。', href: '/articles/airport-connection-troubleshooting/' },
+      { tag: '时钟修复', tagType: 'vpn', title: '系统时钟偏移导致 TLS 握手超时修复方法', description: '解决双系统或休眠设备时间不准引起的全线连接失败。', href: '/topics/airport-tls-time-sync-fix/' },
+      { tag: '端口冲突', tagType: 'vpn', title: '系统代理端口冲突与 TUN 虚拟网卡驱动异常排查', description: '排查多代理软件、浏览器插件与游戏加速器互相抢占问题。', href: '/topics/airport-port-conflict-and-tun/' },
+    ]
+  },
+  {
+    id: 'sec-15-beginner-guide',
+    title: '15. VPN新手选择指南',
+    hubUrl: '/faq/',
+    hubLabel: '查看30问FAQ中心',
+    body: [
+      '新手入门最重要的是守住三条底线：第一，绝不使用来历不明的免费软件登录主力账号；第二，首次尝试任何代理或月付服务均坚持单月最小周期，不冲动年付；第三，从官方或开源发布页获取客户端，并读懂商业合作披露。'
+    ],
+    cards: [
+      { tag: '零基础入门', tagType: 'vpn', title: '零基础入门：全局 VPN 隧道与 HTTP/SOCKS 代理的本质区别', description: '用通俗网络模型帮助新手建立正确的加密工具认知。', href: '/topics/vpn-vs-proxy-basics/' },
+      { tag: '新手避坑', tagType: 'default', title: '新手选择代理与网络服务需要注意的六大避坑清单', description: '避开永久免费陷阱、倍率盲区与非官方修改版客户端风险。', href: '/articles/beginner-airport-pitfalls-guide/' },
+      { tag: '30问FAQ', tagType: 'default', title: 'VPN与网络代理常见问题 FAQ 30问全解', description: '30 个独立问答页面逐一解答选型、协议、订阅安全与维权问题。', href: '/faq/' },
+    ]
+  }
+];
+
+const homeToc = HOME_SECTIONS.map((s) => ({ id: s.id, label: s.title }));
+---
+
+<BaseLayout
+  title="2027 VPN推荐排行榜 - VPN评测、品牌对比与安全使用指南 | VpnTop"
+  description="VpnTop Network Research：2027年VPN推荐与品牌深度评测指南，涵盖15大VPN核心板块、商业VPN安全评估标准、9大平台客户端教程、30问FAQ及23家代理服务品牌资料库。"
+>
+  <!-- Hero Section -->
+  <section class="hero-section" id="brand-intro">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <span class="hero-badge">VpnTop Network Research · 2027</span>
+          <h1 class="hero-title">2027年VPN推荐与品牌深度评测指南</h1>
+          <p class="hero-desc">
+            VpnTop 是专注于 VPN 推荐、VPN 排行榜、深度评测、协议研究、多平台客户端教程与网络安全知识的内容平台。本站严格区分「具备独立安全审计的商业 VPN」与「VLESS 代理协议服务」，并完整收录 23 家网络代理服务品牌固定档案与评测资料。
+          </p>
+          <div class="hero-cta-row">
+            <a href="#sec-02-vpn-rankings" class="btn btn-primary">查看VPN与品牌排行榜</a>
+            <a href="/vpn-recommend/" class="btn btn-outline-light">2027年VPN推荐专题</a>
+            <a href="/tutorials/" class="btn btn-outline-light">客户端使用教程</a>
+          </div>
+        </div>
+        <div>
+          <img src="/images/vpntop-brand.svg" alt="VpnTop VPN协议与专线拓扑研究示意图" width="640" height="360" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="page-shell">
+      <TableOfContents title="首页15大板块目录" items={homeToc} />
+
+      <div>
+        <DisclosureBanner variant="boundary" />
+
+        {HOME_SECTIONS.map((sec) => (
+          <section class="content-section" id={sec.id}>
+            <div class="section-header">
+              <h2 class="section-title">{sec.title}</h2>
+              <a href={sec.hubUrl} class="section-subtitle">{sec.hubLabel} →</a>
+            </div>
+
+            <div class="article-card" style="margin-bottom: 1rem;">
+              {sec.body.map((p) => (
+                <p style="margin: 0; font-size: 0.94rem; color: var(--text-secondary);">{p}</p>
+              ))}
+            </div>
+
+            {sec.id === 'sec-02-vpn-rankings' && (
+              <div style="margin-bottom: 1.5rem;">
+                <DisclosureBanner variant="disclosure" />
+                <div style="margin-bottom: 1.25rem;">
+                  <FeaturedSpotlight service={FEATURED_SERVICE} />
+                </div>
+                <div style="margin-bottom: 1.5rem;">
+                  <RankingTable services={ALL_SERVICES} />
+                </div>
+                <h3 style="margin: 0 0 0.85rem; font-size: 1.12rem; color: var(--navy-900);">
+                  VPN及网络代理服务品牌资料库（全部23家）
+                </h3>
+                <div class="services-grid">
+                  {ALL_SERVICES.map((service) => (
+                    <ServiceCard service={service} />
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <div class="cards-grid-3">
+              {sec.cards.map((card) => (
+                <ArticleCard
+                  tag={card.tag}
+                  tagType={card.tagType ?? 'default'}
+                  title={card.title}
+                  description={card.description}
+                  href={card.href}
+                  date="2026-12-11"
+                />
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+    </div>
+  </div>
+</BaseLayout>

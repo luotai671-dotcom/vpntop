@@ -1,0 +1,19 @@
+---
+interface Props {
+  variant?: 'disclosure' | 'boundary';
+}
+
+const { variant = 'disclosure' } = Astro.props;
+---
+
+{variant === 'disclosure' ? (
+  <div class="disclosure-banner" role="note">
+    <strong>商业合作与展示顺序披露：</strong>
+    本栏目所列机场品牌属于代理中转节点服务，不等同于经过独立第三方安全审计的商业VPN服务商。页面中的“本站展示顺序”为站内固定收录序号，非权威机构实测排名；部分“官方跳转”链接包含合作推广参数（已标注 <code>rel="sponsored nofollow noopener noreferrer"</code>）。
+  </div>
+) : (
+  <div class="info-banner" role="note">
+    <strong>内容分类边界说明：</strong>
+    VpnTop 将「商业VPN（TUN全局加密隧道 + 独立无日志审计）」与「机场中转服务（应用层分流代理）」作为两个独立内容集群分别维护，不将机场品牌直接描述为已核验的商业VPN服务商。
+  </div>
+)}

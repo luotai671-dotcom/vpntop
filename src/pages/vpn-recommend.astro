@@ -1,0 +1,81 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import DisclosureBanner from '../components/DisclosureBanner.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import RankingTable from '../components/RankingTable.astro';
+import { ALL_SERVICES } from '../data/services';
+
+const articles = await getCollection('articles', ({ data }) => data.cluster === 'vpn' || data.cluster === 'research');
+const toc = [
+  { id: 'vpn-criteria', label: '商业VPN评估维度' },
+  { id: 'vpn-articles', label: '商业VPN专题研究' },
+  { id: 'airport-reference-list', label: '23家机场代理服务参考表' },
+];
+---
+
+<BaseLayout
+  title="VPN推荐 — 商业VPN评估标准与23家代理服务参考 | VpnTop"
+  description="聚焦独立安全审计、无日志政策与原生全平台客户端的商业VPN推荐专题，并附23家机场代理服务固定展示参考入口。"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: 'VPN推荐', url: '/vpn-recommend/' },
+  ]}
+>
+  <div class="container">
+    <div class="page-shell">
+      <TableOfContents title="栏目目录" items={toc} />
+      <div>
+        <nav aria-label="面包屑导航" style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+          <a href="/">首页</a> / <span>VPN推荐</span>
+        </nav>
+
+        <div class="section-header">
+          <h1 class="section-title">VPN推荐（商业VPN专题）</h1>
+          <span class="section-subtitle">独立安全审计与隐私合规导向</span>
+        </div>
+        <DisclosureBanner variant="boundary" />
+
+        <section class="content-section" id="vpn-criteria">
+          <div class="prose">
+            <h2>商业VPN核心评估标准</h2>
+            <p>VpnTop 仅将具备公开法人主体、第三方无日志（No-Logs）审计报告、RAM-Only 纯内存节点架构以及原生开源客户端的服务纳入商业VPN讨论范畴，不将机场代理服务混同为商业VPN。</p>
+            <ul>
+              <li><strong>审计透明度：</strong>定期接受 PwC、Deloitte 或 Cure53 等独立安全机构审计并公开结果。</li>
+              <li><strong>协议现代性：</strong>优先支持 WireGuard（内核态）及基于现代密码学的加密隧道。</li>
+              <li><strong>终端防护：</strong>具备 Kill Switch 断网保护、DNS 防泄漏与多平台原生应用。</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="content-section" id="vpn-articles">
+          <div class="section-header">
+            <h2 class="section-title">相关研究与指南</h2>
+          </div>
+          <div class="cards-grid-2">
+            {articles.map((a) => (
+              <ArticleCard
+                tag={a.data.category}
+                tagType="vpn"
+                title={a.data.title}
+                description={a.data.description}
+                href={`/articles/${a.id}/`}
+                date={a.data.publishedAt}
+              />
+            ))}
+          </div>
+        </section>
+
+        <section class="content-section" id="airport-reference-list">
+          <div class="section-header">
+            <h2 class="section-title">代理中转服务参考入口（23家收录品牌）</h2>
+            <a href="/vpn-rankings/" class="section-subtitle">前往VPN与机场综合排行榜 →</a>
+          </div>
+          <DisclosureBanner variant="disclosure" />
+          <RankingTable services={ALL_SERVICES} />
+        </section>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

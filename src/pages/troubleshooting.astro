@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+
+const toc = [
+  { id: 'connection-failed', label: 'VPN连接失败排查' },
+  { id: 'speed-slow', label: 'VPN速度慢排查' },
+  { id: 'unstable-causes', label: 'VPN连接不稳定原因' },
+  { id: 'related-guides', label: '相关排障与教程' },
+];
+---
+
+<BaseLayout
+  title="VPN故障排查 — 连接失败、速度慢与不稳定原因解决指南 | VpnTop"
+  description="系统排查VPN连接失败如何解决、VPN速度慢如何排查以及VPN连接不稳定的原因，涵盖系统时钟、DNS泄漏、MTU调优与端口冲突修复。"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: 'VPN故障排查', url: '/troubleshooting/' },
+  ]}
+>
+  <div class="container">
+    <div class="page-shell">
+      <TableOfContents title="排障目录" items={toc} />
+      <div>
+        <nav aria-label="面包屑导航" style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+          <a href="/">首页</a> / <span>VPN故障排查</span>
+        </nav>
+
+        <div class="section-header">
+          <h1 class="section-title">VPN故障排查</h1>
+          <span class="section-subtitle">连接失败、速度慢与稳定性诊断中心</span>
+        </div>
+
+        <section class="content-section" id="connection-failed">
+          <div class="prose">
+            <h2>1. VPN连接失败如何解决</h2>
+            <ul>
+              <li><strong>校准系统时间：</strong>TLS 与 WireGuard 握手对时间敏感，确保本地设备 NTP 时钟误差不超过 30 秒。</li>
+              <li><strong>切换传输端口：</strong>在严格企业或校园网防火墙环境下，将协议从 UDP 切换为 OpenVPN TCP 443 或 TLS 端口。</li>
+              <li><strong>排查多软件冲突：</strong>同一设备切勿同时开启多个 VPN 客户端、代理工具或游戏加速器，避免虚拟网卡路由冲突。</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="content-section" id="speed-slow">
+          <div class="prose">
+            <h2>2. VPN速度慢如何排查</h2>
+            <ul>
+              <li><strong>调优 MTU 参数：</strong>PPPoE 宽带环境下可将 WireGuard MTU 适当调低至 1380 或 1280，减少数据包分片丢包。</li>
+              <li><strong>切换规则分流：</strong>对于支持应用层分流的工具，启用规则模式避免国内大流量下载绕道海外。</li>
+              <li><strong>核对加密指令集：</strong>确认客户端使用原生架构版本（如 Apple Silicon arm64 或支持 AES-NI 的桌面版）。</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="content-section" id="unstable-causes">
+          <div class="prose">
+            <h2>3. VPN连接不稳定的常见原因</h2>
+            <p>
+              移动端频繁断连多与系统后台省电策略、Wi-Fi 与 5G 切换时旧隧道 Socket 未重建有关；桌面端则常见于订阅配置过期、本地 DNS 污染或路由器休眠唤醒异常。
+            </p>
+          </div>
+        </section>
+
+        <section class="content-section" id="related-guides">
+          <div class="section-header">
+            <h2 class="section-title">深度排障与协议调优文章</h2>
+          </div>
+          <div class="cards-grid-2">
+            <ArticleCard
+              tag="连接排查"
+              tagType="vpn"
+              title="连接不稳定四步标准化排查手册"
+              description="从时间同步、配置更新、DNS防泄漏到备用节点切换的完整SOP。"
+              href="/articles/airport-connection-troubleshooting/"
+              date="2026-12-10"
+            />
+            <ArticleCard
+              tag="MTU调优"
+              tagType="vpn"
+              title="WireGuard MTU 参数调优实战方法"
+              description="解决宽带分片导致的网页卡顿与连接超时问题。"
+              href="/topics/wireguard-mtu-tuning-guide/"
+              date="2026-12-10"
+            />
+            <ArticleCard
+              tag="时钟修复"
+              tagType="vpn"
+              title="系统时钟偏移导致 TLS 握手超时修复"
+              description="详解 NTP 同步误差对加密隧道握手的影响与修复步骤。"
+              href="/topics/airport-tls-time-sync-fix/"
+              date="2026-12-10"
+            />
+            <ArticleCard
+              tag="端口冲突"
+              tagType="vpn"
+              title="系统代理端口冲突与 TUN 虚拟网卡排查"
+              description="排查桌面端多客户端抢占本地端口与路由表的常见异常。"
+              href="/topics/airport-port-conflict-and-tun/"
+              date="2026-12-10"
+            />
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

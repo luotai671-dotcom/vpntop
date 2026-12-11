@@ -1,0 +1,91 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import DisclosureBanner from '../components/DisclosureBanner.astro';
+import FeaturedSpotlight from '../components/FeaturedSpotlight.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import { ALL_SERVICES, FEATURED_SERVICE } from '../data/services';
+
+const airportArticles = await getCollection('articles', ({ data }) => data.cluster === 'airport');
+
+const toc = [
+  { id: 'airport-intro', label: '机场推荐专题导览' },
+  { id: 'airport-guides', label: '机场选型与技术专题（10篇）' },
+  { id: 'featured-brand', label: '主推品牌：闪电鼠' },
+  { id: 'all-airports', label: '23家机场品牌矩阵' },
+];
+---
+
+<BaseLayout
+  title="VPN及网络代理服务选型导览与品牌资料库 | VpnTop"
+  description="VpnTop VPN及网络代理服务资料集群：包含10篇代理协议选型指南、23家收录品牌档案、深度分析与交互对比入口。"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: 'VPN推荐', url: '/vpn-recommend/' },
+    { name: '代理服务资料库', url: '/airport-recommend/' },
+  ]}
+>
+  <div class="container">
+    <div class="page-shell">
+      <TableOfContents title="资料库目录" items={toc} />
+      <div>
+        <nav aria-label="面包屑导航" style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+          <a href="/">首页</a> / <a href="/vpn-recommend/">VPN推荐</a> / <span>代理服务资料库</span>
+        </nav>
+        <div class="section-header">
+          <h1 class="section-title">VPN及网络代理服务选型导览与品牌资料库</h1>
+          <span class="section-subtitle">VLESS 代理协议服务资料集群</span>
+        </div>
+        <DisclosureBanner variant="disclosure" />
+
+        <section class="content-section" id="airport-intro">
+          <div class="prose">
+            <h2>机场推荐与商业VPN的区别说明</h2>
+            <p>
+              本专题收录的 23 家服务商均属于<strong>机场代理中转服务</strong>（以 VLESS 协议与 IEPL/IPLC 专线为主要特征），不作为“已核验商业VPN服务商”进行宣传。所有展示顺序均为 VpnTop 站内固定展示序号。您可以直接前往<a href="/airport-rankings/#interactive-comparison">交互式品牌对比工具</a>按价格或线路筛选，或阅读下方 10 篇选型专题文章。
+            </p>
+          </div>
+        </section>
+
+        <section class="content-section" id="airport-guides">
+          <div class="section-header">
+            <h2 class="section-title">机场选型与技术专题（{airportArticles.length} 篇）</h2>
+            <a href="/airport-rankings/#interactive-comparison" class="section-subtitle">进入交互对比工具 →</a>
+          </div>
+          <div class="cards-grid-2">
+            {airportArticles.map((article) => (
+              <ArticleCard
+                tag={article.data.category}
+                tagType="airport"
+                title={article.data.title}
+                description={article.data.description}
+                href={`/articles/${article.id}/`}
+                date={article.data.publishedAt}
+              />
+            ))}
+          </div>
+        </section>
+
+        <section class="content-section" id="featured-brand">
+          <div class="section-header">
+            <h2 class="section-title">主推品牌展示</h2>
+          </div>
+          <FeaturedSpotlight service={FEATURED_SERVICE} />
+        </section>
+
+        <section class="content-section" id="all-airports">
+          <div class="section-header">
+            <h2 class="section-title">23家机场品牌矩阵</h2>
+          </div>
+          <div class="services-grid">
+            {ALL_SERVICES.map((service) => (
+              <ServiceCard service={service} />
+            ))}
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

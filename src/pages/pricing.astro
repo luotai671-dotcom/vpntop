@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import DisclosureBanner from '../components/DisclosureBanner.astro';
+import { ALL_SERVICES } from '../data/services';
+
+const sortedByPrice = [...ALL_SERVICES].sort((a, b) => {
+  const pa = parseInt(a.startingPrice, 10) || 999;
+  const pb = parseInt(b.startingPrice, 10) || 999;
+  return pa - pb || a.displayOrder - b.displayOrder;
+});
+
+const toc = [
+  { id: 'price-table', label: '23家机场起步价格对比表' },
+  { id: 'budget-guide', label: '资费选型分析' },
+];
+---
+
+<BaseLayout
+  title="价格对比 — 23家机场起步价与商业VPN费率 | VpnTop"
+  description="横向对比23家机场月付起步价格、优惠码与线路协议，辅助合理规划网络预算。"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '价格对比', url: '/pricing/' },
+  ]}
+>
+  <div class="container">
+    <div class="page-shell">
+      <TableOfContents title="比价目录" items={toc} />
+      <div>
+        <nav aria-label="面包屑导航" style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+          <a href="/">首页</a> / <span>价格对比</span>
+        </nav>
+
+        <div class="section-header">
+          <h1 class="section-title">价格对比</h1>
+          <span class="section-subtitle">23家机场起步价位与优惠码汇总</span>
+        </div>
+        <DisclosureBanner variant="disclosure" />
+
+        <section class="content-section" id="price-table">
+          <div class="table-wrap">
+            <table class="ranking-table">
+              <thead>
+                <tr>
+                  <th>起步价格</th>
+                  <th>品牌名称</th>
+                  <th>展示顺序</th>
+                  <th>线路类型</th>
+                  <th>优惠码（点击复制）</th>
+                  <th>品牌档案</th>
+                  <th>深度评测</th>
+                  <th>官方跳转</th>
+                </tr>
+              </thead>
+              <tbody>
+                {sortedByPrice.map((s) => (
+                  <tr>
+                    <td><strong>{s.startingPrice}</strong></td>
+                    <td><a href={s.profileUrl} style="font-weight: 700; color: var(--navy-900);">{s.name}</a></td>
+                    <td>#{s.displayOrder}</td>
+                    <td>{s.lineType}</td>
+                    <td>
+                      {s.couponCode === '无' ? (
+                        '无'
+                      ) : (
+                        <button type="button" class="coupon-copy-btn" data-copy={s.couponCode}>
+                          {s.couponCode}
+                        </button>
+                      )}
+                    </td>
+                    <td><a href={s.profileUrl}>档案</a></td>
+                    <td><a href={s.reviewUrl}>评测</a></td>
+                    <td>
+                      <a href={`/go.html?id=${s.id}`} target="_blank" rel="nofollow sponsored noopener noreferrer" class="btn btn-primary" style="padding: 0.28rem 0.65rem; font-size: 0.78rem;">
+                        官网 ↗
+                      </a>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="content-section" id="budget-guide">
+          <div class="prose">
+            <h2>预算与付费周期建议</h2>
+            <p>详细分析请参考独立文章：<a href="/articles/pricing-cost-comparison/">商业VPN与机场节点套餐价格对比及选型预算模型</a>，或前往<a href="/airport-rankings/#interactive-comparison">交互式筛选对比工具</a>。</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

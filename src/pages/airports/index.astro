@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TableOfContents from '../../components/TableOfContents.astro';
+import DisclosureBanner from '../../components/DisclosureBanner.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import { ALL_SERVICES } from '../../data/services';
+
+const toc = ALL_SERVICES.map((s) => ({
+  id: `brand-${s.id}`,
+  label: `#${s.displayOrder} ${s.name}`,
+}));
+---
+
+<BaseLayout
+  title="VPN及网络代理服务品牌资料库 — 23家收录档案索引 | VpnTop"
+  description="VpnTop VPN及网络代理服务品牌资料库，完整收录23家品牌基础资料、套餐价格、VLESS协议、IEPL/IPLC线路与深度分析入口。"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: 'VPN品牌资料库', url: '/airports/' },
+  ]}
+>
+  <div class="container">
+    <div class="page-shell">
+      <TableOfContents title="23家品牌索引" items={toc} />
+      <div>
+        <nav aria-label="面包屑导航" style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+          <a href="/">首页</a> / <span>VPN及网络代理服务品牌资料库</span>
+        </nav>
+        <div class="section-header">
+          <h1 class="section-title">VPN及网络代理服务品牌资料库（全部23家）</h1>
+          <span class="section-subtitle">点击“品牌档案”进入独立资料页</span>
+        </div>
+        <DisclosureBanner variant="disclosure" />
+
+        <div class="services-grid">
+          {ALL_SERVICES.map((service) => (
+            <div id={`brand-${service.id}`} style="scroll-margin-top: 7.5rem;">
+              <ServiceCard service={service} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

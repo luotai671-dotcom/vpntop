@@ -1,0 +1,72 @@
+---
+import Logo from './Logo.astro';
+import { MAIN_NAV } from '../data/navigation';
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
+---
+
+<header class="site-header">
+  <div class="container">
+    <div class="header-top">
+      <a href="/" class="brand-link" aria-label="VpnTop 首页">
+        <Logo />
+        <span>
+          VpnTop
+          <span class="brand-sub">VpnTop Network Research</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <a href="/search/" class="search-trigger" aria-label="全站搜索">
+          <span>🔍</span>
+          <span>全站搜索</span>
+        </a>
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-menu-toggle"
+          aria-expanded="false"
+          aria-controls="main-nav-bar"
+        >
+          导航菜单 ▾
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="nav-bar" id="main-nav-bar" aria-label="主导航">
+    <div class="container">
+      <ul class="nav-list">
+        {MAIN_NAV.map((item) => {
+          const isActive = currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href));
+          return (
+            <li>
+              <a
+                href={item.href}
+                class:list={['nav-link', { active: isActive }]}
+                title={item.description}
+              >
+                {item.label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<script is:inline>
+  const btn = document.getElementById('mobile-menu-toggle');
+  const nav = document.getElementById('main-nav-bar');
+  if (btn && nav) {
+    btn.addEventListener('click', () => {
+      const open = nav.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  }
+</script>

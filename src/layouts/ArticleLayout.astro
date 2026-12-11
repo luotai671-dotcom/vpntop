@@ -1,0 +1,73 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import TableOfContents, { type TocItem } from '../components/TableOfContents.astro';
+import DisclosureBanner from '../components/DisclosureBanner.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  category: string;
+  publishedAt?: string;
+  cluster?: 'vpn' | 'airport' | 'research' | 'guide' | 'pricing';
+  toc?: TocItem[];
+}
+
+const {
+  title,
+  description,
+  category,
+  publishedAt = '2026-12-10',
+  cluster = 'research',
+  toc = [
+    { id: 'overview', label: '核心概览' },
+    { id: 'architecture', label: '技术与架构分析' },
+    { id: 'summary', label: '结论与参考建议' },
+  ],
+} = Astro.props;
+
+const clusterHome =
+  cluster === 'vpn'
+    ? { name: 'VPN推荐', url: '/vpn-recommend/' }
+    : cluster === 'airport'
+      ? { name: '机场推荐', url: '/airport-recommend/' }
+      : cluster === 'guide'
+        ? { name: '客户端教程', url: '/tutorials/' }
+        : cluster === 'pricing'
+          ? { name: '价格对比', url: '/pricing/' }
+          : { name: 'VPN技术研究', url: '/vpn-research/' };
+---
+
+<BaseLayout
+  title={`${title} | VpnTop`}
+  description={description}
+  articleSchema={{ headline: title, description, datePublished: publishedAt }}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    clusterHome,
+    { name: title, url: Astro.url.pathname },
+  ]}
+>
+  <div class="container">
+    <div class="page-shell">
+      <TableOfContents title="文章目录" items={toc} />
+      <article class="prose" data-pagefind-body>
+        <nav aria-label="面包屑导航" style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+          <a href="/">首页</a> / <a href={clusterHome.url}>{clusterHome.name}</a> / <span>{title}</span>
+        </nav>
+        <div style="margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center;">
+          <span class:list={['card-tag', { 'vpn-tag': cluster === 'vpn', 'airport-tag': cluster === 'airport' }]}>
+            {category}
+          </span>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">发布 / 核验日期：{publishedAt}</span>
+        </div>
+        <h1>{title}</h1>
+        <p style="font-size: 1.02rem; color: var(--text-muted); border-bottom: 1px solid var(--border-light); padding-bottom: 1rem;">
+          {description}
+        </p>
+        {cluster === 'airport' && <DisclosureBanner variant="disclosure" />}
+        {cluster === 'vpn' && <DisclosureBanner variant="boundary" />}
+        <slot />
+      </article>
+    </div>
+  </div>
+</BaseLayout>

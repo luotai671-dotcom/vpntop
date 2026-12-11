@@ -1,0 +1,227 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TableOfContents from '../../components/TableOfContents.astro';
+import DisclosureBanner from '../../components/DisclosureBanner.astro';
+import { ALL_SERVICES, type AirportService } from '../../data/services';
+import { getBrandExtendedContent } from '../../data/brandContent';
+
+export function getStaticPaths() {
+  return ALL_SERVICES.map((service) => ({
+    params: { id: service.id },
+    props: { service },
+  }));
+}
+
+interface Props {
+  service: AirportService;
+}
+
+const { service } = Astro.props;
+const content = getBrandExtendedContent(service);
+
+const toc = [
+  { id: 'profile-summary', label: '1. 品牌基础信息' },
+  { id: 'package-research', label: '2. 套餐与价格研究' },
+  { id: 'line-analysis', label: '3. 线路技术分析' },
+  { id: 'truthful-disclosure', label: '4. 真实评测说明' },
+  { id: 'usage-guide', label: '5. 独立使用指南' },
+  { id: 'brand-faq', label: '6. 品牌常见问题' },
+  { id: 'related-links', label: '7. 相关研究入口' },
+];
+---
+
+<BaseLayout
+  title={`${service.name} 品牌档案（展示顺序 #${service.displayOrder}）| VpnTop`}
+  description={`${service.name} 独立品牌档案：本站展示顺序第 ${service.displayOrder} 位，定位 ${content.tierLabel}，起步价格 ${service.startingPrice}，线路 ${service.lineType}，协议 ${service.protocol}，优惠码 ${service.couponCode}。`}
+  articleSchema={{
+    headline: `${service.name} 品牌档案与资费核验`,
+    description: `${service.name}（展示顺序 #${service.displayOrder}）基础资料、线路技术分析与使用指南。`,
+    datePublished: service.lastVerified,
+  }}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: 'VPN及网络代理服务品牌资料库', url: '/airports/' },
+    { name: service.name, url: service.profileUrl },
+  ]}
+>
+  <div class="container">
+    <div class="page-shell">
+      <TableOfContents title="档案目录" items={toc} />
+      <article class="prose" data-pagefind-body>
+        <nav aria-label="面包屑导航" style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+          <a href="/">首页</a> / <a href="/airports/">VPN及网络代理服务品牌资料库</a> / <span>{service.name}</span>
+        </nav>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 0.75rem;">
+          <span class="card-tag airport-tag">VPN及网络代理服务品牌资料库</span>
+          <span class="rank-pill top-rank">本站展示顺序 #{service.displayOrder}</span>
+          <span class="card-tag">{content.tierLabel}</span>
+          {service.featured && <span class="rank-pill">主推品牌</span>}
+        </div>
+
+        <h1>{service.name} — 品牌档案、资费核验与技术资料库</h1>
+        <DisclosureBanner variant="disclosure" />
+
+        <section id="profile-summary">
+          <h2>1. 品牌基础信息</h2>
+          <p>{content.positioning}</p>
+          <table>
+            <tbody>
+              <tr>
+                <th>品牌名称</th>
+                <td><strong>{service.name}</strong></td>
+              </tr>
+              <tr>
+                <th>本站展示排名</th>
+                <td>第 {service.displayOrder} 位（固定展示顺序，非第三方权威实测排名）</td>
+              </tr>
+              <tr>
+                <th>品牌定位</th>
+                <td>{content.tierLabel} · 应用层代理中转服务（非商业VPN）</td>
+              </tr>
+              <tr>
+                <th>起步价格</th>
+                <td>{service.startingPrice}</td>
+              </tr>
+              <tr>
+                <th>线路资料</th>
+                <td>{service.lineType}</td>
+              </tr>
+              <tr>
+                <th>协议资料</th>
+                <td><code>{service.protocol}</code></td>
+              </tr>
+              <tr>
+                <th>优惠码（点击复制）</th>
+                <td>
+                  {service.couponCode === '无' ? (
+                    '无'
+                  ) : (
+                    <button type="button" class="coupon-copy-btn" data-copy={service.couponCode}>
+                      {service.couponCode}
+                    </button>
+                  )}
+                </td>
+              </tr>
+              <tr>
+                <th>资料更新时间</th>
+                <td>{service.lastVerified}</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.25rem 0;">
+            <a
+              href={`/go.html?id=${service.id}`}
+              target="_blank"
+              rel="nofollow sponsored noopener noreferrer"
+              class="btn btn-primary"
+            >
+              前往 {service.name} 官方入口 ↗
+            </a>
+            <a href={service.reviewUrl} class="btn btn-secondary">阅读 {service.name} 深度评测</a>
+            <a href="/airport-rankings/#interactive-comparison" class="btn btn-ghost">前往23家交互对比工具</a>
+          </div>
+        </section>
+
+        <section id="package-research">
+          <h2>2. 套餐与价格研究</h2>
+          <p>
+            以下资费维度严格区分“已核验基础资料”与“暂未公开信息”，未提供字段均标明<strong>待核验</strong>，不作主观推断或虚构：
+          </p>
+          <table>
+            <tbody>
+              <tr>
+                <th>月付起步价格</th>
+                <td>{content.packageAnalysis.monthly}</td>
+              </tr>
+              <tr>
+                <th>长期套餐（季/年付）</th>
+                <td>{content.packageAnalysis.longTerm}</td>
+              </tr>
+              <tr>
+                <th>入门套餐说明</th>
+                <td>{content.packageAnalysis.starter}</td>
+              </tr>
+              <tr>
+                <th>适用需求匹配</th>
+                <td>{content.packageAnalysis.usageNeeds}</td>
+              </tr>
+              <tr>
+                <th>流量倍率与实际流量</th>
+                <td>{content.packageAnalysis.multiplier}</td>
+              </tr>
+              <tr>
+                <th>同时在线设备数</th>
+                <td>{content.packageAnalysis.devices}</td>
+              </tr>
+              <tr>
+                <th>自动续费机制</th>
+                <td>{content.packageAnalysis.autoRenew}</td>
+              </tr>
+              <tr>
+                <th>退款规则</th>
+                <td>{content.packageAnalysis.refund}</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="line-analysis">
+          <h2>3. 线路技术分析</h2>
+          <p>{content.lineTechSummary}</p>
+          <p><strong>客观边界提示：</strong>{content.lineExperienceCaveat}</p>
+          <figure class="figure-box">
+            <img src="/images/iepl-iplc-topology.svg" alt="VpnTop 通用跨境专线传输逻辑示意图" width="720" height="260" />
+            <figcaption class="figure-caption">
+              <strong>示意图说明：</strong>展示代理客户端经由国内入口与 IEPL/IPLC 跨境专线到达海外落地节点的一般工程拓扑。本图为 VpnTop 原创通用架构示意图，仅作技术科普参考，不冒充 {service.name} 官方后台或实测拓扑截图。
+            </figcaption>
+          </figure>
+        </section>
+
+        <section id="truthful-disclosure">
+          <h2>4. 真实评测说明（数据可信度分层）</h2>
+          <ul>
+            <li><strong>已提供的品牌资料：</strong>品牌名称（{service.name}）、展示顺序（#{service.displayOrder}）、起步价（{service.startingPrice}）、线路类型（{service.lineType}）、协议（{service.protocol}）、优惠码（{service.couponCode}）及官方跳转入口。</li>
+            <li><strong>官方公开资料：</strong>注册页面入口格式及基础套餐起售门槛，具体实时库存与活动以官网登录页为准。</li>
+            <li><strong>独立实测结果：</strong>暂无。VpnTop 尚未发布 {service.name} 的长期测速图、晚高峰延迟曲线或流媒体解锁实测样本。</li>
+            <li><strong>用户反馈：</strong>待核验（暂未纳入大规模可验证第三方口碑样本）。</li>
+            <li><strong>尚未验证的数据：</strong>节点总数、单节点带宽上限、全年在线率 SLA、运营商分省路由表现与隐私日志留存细节。</li>
+          </ul>
+        </section>
+
+        <section id="usage-guide">
+          <h2>5. 独立使用指南</h2>
+          <ol>
+            {content.usageGuideSteps.map((step) => (
+              <li>{step}</li>
+            ))}
+          </ol>
+          <p>
+            如需图文分步教程，可阅读 <a href="/articles/windows-mobile-client-guide/">Windows 与移动端客户端配置指南</a> 或 <a href="/articles/airport-connection-troubleshooting/">连接不稳定排查手册</a>。
+          </p>
+        </section>
+
+        <section id="brand-faq">
+          <h2>6. {service.name} 常见问题（FAQ）</h2>
+          {content.faqs.map((item) => (
+            <div style="margin-bottom: 1rem;">
+              <h3 style="margin-bottom: 0.3rem; font-size: 1.02rem;">{item.question}</h3>
+              <p style="margin: 0;">{item.answer}</p>
+            </div>
+          ))}
+        </section>
+
+        <section id="related-links">
+          <h2>7. 相关研究与延伸阅读</h2>
+          <ul>
+            {content.internalLinks.map((link) => (
+              <li>
+                <a href={link.href}>{link.label}</a> — {link.context}
+              </li>
+            ))}
+          </ul>
+        </section>
+      </article>
+    </div>
+  </div>
+</BaseLayout>

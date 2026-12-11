@@ -1,0 +1,96 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import { CLIENT_TUTORIALS } from '../data/clientTutorials';
+import { ALL_SERVICES } from '../data/services';
+
+const articles = await getCollection('articles', ({ data }) => data.cluster === 'guide');
+const toc = [
+  { id: 'platform-overview', label: '全平台配置概览' },
+  { id: 'dedicated-clients', label: '9大客户端独立教程' },
+  { id: 'tutorial-list', label: '综合教程与FAQ' },
+  { id: 'vless-23-brands', label: '支持VLESS的23家品牌档案' },
+];
+---
+
+<BaseLayout
+  title="客户端教程 — Windows、macOS、iOS、Android与路由器 | VpnTop"
+  description="覆盖Windows VPN、Windows Clash、macOS、iOS、Shadowrocket、Android、Clash Meta、v2rayNG与路由器的9大客户端独立部署教程。"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '客户端教程', url: '/tutorials/' },
+  ]}
+>
+  <div class="container">
+    <div class="page-shell">
+      <TableOfContents title="教程目录" items={toc} />
+      <div>
+        <nav aria-label="面包屑导航" style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+          <a href="/">首页</a> / <span>客户端教程</span>
+        </nav>
+        <div class="section-header">
+          <h1 class="section-title">客户端教程中心</h1>
+          <span class="section-subtitle">覆盖全平台商业VPN与代理客户端独立指南</span>
+        </div>
+
+        <section class="content-section" id="platform-overview">
+          <div class="prose">
+            <h2>多平台客户端部署要点</h2>
+            <p>无论使用商业VPN原生客户端还是基于 Clash/Mihomo、Xray-core、Sing-box 内核的开源分流工具，正确的路由模式（系统代理 vs TUN 虚拟网卡）、DNS 防泄漏设置与规则库更新都是保障连接稳定性的基础。</p>
+          </div>
+        </section>
+
+        <section class="content-section" id="dedicated-clients">
+          <div class="section-header">
+            <h2 class="section-title">9 大客户端独立完整教程</h2>
+          </div>
+          <div class="cards-grid-3">
+            {CLIENT_TUTORIALS.map((t) => (
+              <ArticleCard
+                tag={t.searchIntent}
+                tagType={t.cluster === 'vpn' ? 'vpn' : 'airport'}
+                title={t.title}
+                description={t.description}
+                href={`/tutorials/${t.slug}/`}
+                date="2026-12-10"
+              />
+            ))}
+          </div>
+        </section>
+
+        <section class="content-section" id="tutorial-list">
+          <div class="section-header">
+            <h2 class="section-title">综合部署与FAQ文章</h2>
+          </div>
+          <div class="cards-grid-2">
+            {articles.map((a) => (
+              <ArticleCard
+                tag={a.data.category}
+                title={a.data.title}
+                description={a.data.description}
+                href={`/articles/${a.id}/`}
+                date={a.data.publishedAt}
+              />
+            ))}
+          </div>
+        </section>
+
+        <section class="content-section" id="vless-23-brands">
+          <div class="section-header">
+            <h2 class="section-title">兼容 VLESS 客户端的 23 家品牌档案快捷入口</h2>
+            <a href="/airports/" class="section-subtitle">查看完整档案 →</a>
+          </div>
+          <div class="article-card" style="flex-direction: row; flex-wrap: wrap; gap: 0.5rem;">
+            {ALL_SERVICES.map((s) => (
+              <a href={s.profileUrl} class="btn btn-ghost" style="padding: 0.32rem 0.65rem; font-size: 0.82rem;">
+                #{s.displayOrder} {s.name}（{s.protocol}）
+              </a>
+            ))}
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

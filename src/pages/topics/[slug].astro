@@ -1,0 +1,51 @@
+---
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { ALL_SUBSECTION_ARTICLES, type SubsectionArticleData } from '../../data/subsectionArticles';
+
+export function getStaticPaths() {
+  return ALL_SUBSECTION_ARTICLES.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+interface Props {
+  article: SubsectionArticleData;
+}
+
+const { article } = Astro.props;
+
+const toc = [
+  ...article.sections.map((s) => ({ id: s.id, label: s.heading })),
+  { id: 'related-internal-links', label: '相关内容内链' },
+];
+---
+
+<ArticleLayout
+  title={article.title}
+  description={article.description}
+  category={`${article.sectionTitle} · 核心研究`}
+  publishedAt={article.publishedAt}
+  cluster={article.cluster}
+  toc={toc}
+>
+  {article.sections.map((sec) => (
+    <section id={sec.id}>
+      <h2>{sec.heading}</h2>
+      {sec.paragraphs.map((p) => (
+        <p>{p}</p>
+      ))}
+    </section>
+  ))}
+
+  <section id="related-internal-links">
+    <h2>相关内容内链</h2>
+    <ul>
+      {article.internalLinks.map((link) => (
+        <li>
+          <a href={link.href}>{link.label}</a> — {link.note}
+        </li>
+      ))}
+    </ul>
+  </section>
+</ArticleLayout>

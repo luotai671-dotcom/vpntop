@@ -1,0 +1,65 @@
+---
+import type { AirportService } from '../data/services';
+
+interface Props {
+  service: AirportService;
+}
+
+const { service } = Astro.props;
+const isTop = service.displayOrder <= 2;
+---
+
+<article class:list={['service-card', { 'is-featured': service.featured }]}>
+  <div class="service-card-head">
+    <h3 class="service-name">
+      <a href={service.profileUrl} style="color: inherit;">{service.name}</a>
+    </h3>
+    <span class:list={['rank-pill', { 'top-rank': isTop }]}>
+      展示顺序 #{service.displayOrder}
+    </span>
+  </div>
+
+  <div class="service-specs">
+    <div class="spec-item">
+      <span>起步价格</span>
+      <strong>{service.startingPrice}</strong>
+    </div>
+    <div class="spec-item">
+      <span>传输协议</span>
+      <strong>{service.protocol}</strong>
+    </div>
+    <div class="spec-item">
+      <span>线路类型</span>
+      <strong>{service.lineType}</strong>
+    </div>
+    <div class="spec-item">
+      <span>优惠码（点击复制）</span>
+      <strong>
+        {service.couponCode === '无' ? (
+          '无'
+        ) : (
+          <button type="button" class="coupon-copy-btn" data-copy={service.couponCode} title="点击复制优惠码">
+            {service.couponCode}
+          </button>
+        )}
+      </strong>
+    </div>
+  </div>
+
+  <div style="font-size: 0.76rem; color: var(--text-muted);">
+    核验日期：{service.lastVerified} · 代理中转服务（非商业VPN）
+  </div>
+
+  <div class="service-actions">
+    <a href={service.profileUrl} class="action-btn btn-ghost">品牌档案</a>
+    <a href={service.reviewUrl} class="action-btn btn-secondary">深度评测</a>
+    <a
+      href={`/go.html?id=${service.id}`}
+      target="_blank"
+      rel="nofollow sponsored noopener noreferrer"
+      class="action-btn btn-primary"
+    >
+      官方跳转 ↗
+    </a>
+  </div>
+</article>

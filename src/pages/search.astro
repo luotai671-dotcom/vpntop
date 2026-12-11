@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="全站搜索 | VpnTop"
+  description="使用 Pagefind 检索 VpnTop 全站文章、23家机场品牌档案、评测报告与客户端教程。"
+  noindex={true}
+>
+  <div class="container" style="padding: 2.5rem 1.25rem 4rem;">
+    <div class="section-header">
+      <h1 class="section-title">全站内容搜索</h1>
+      <span class="section-subtitle">由 Pagefind 静态索引驱动</span>
+    </div>
+
+    <div class="prose">
+      <p>输入品牌名称（如“闪电鼠”、“大佬云”）、协议（如“VLESS”、“WireGuard”）、线路（如“IEPL”、“IPLC”）或教程关键词即可快速检索全站页面。</p>
+      <div id="search" style="margin-top: 1.25rem;"></div>
+    </div>
+  </div>
+
+  <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (typeof PagefindUI !== 'undefined') {
+        new PagefindUI({ element: '#search', showSubResults: true });
+      }
+    });
+  </script>
+</BaseLayout>

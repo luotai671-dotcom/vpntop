@@ -1,0 +1,147 @@
+---
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { CLIENT_TUTORIALS, type ClientTutorialSpec } from '../../data/clientTutorials';
+
+export function getStaticPaths() {
+  return CLIENT_TUTORIALS.map((tutorial) => ({
+    params: { slug: tutorial.slug },
+    props: { tutorial },
+  }));
+}
+
+interface Props {
+  tutorial: ClientTutorialSpec;
+}
+
+const { tutorial } = Astro.props;
+
+const toc = [
+  { id: 'intro', label: '1. 软件介绍' },
+  { id: 'platforms', label: '2. 支持平台' },
+  { id: 'install', label: '3. 安装方法' },
+  { id: 'config', label: '4. 配置文件说明' },
+  { id: 'steps', label: '5. 导入与连接步骤' },
+  { id: 'troubleshoot', label: '6. 常见错误排查' },
+  { id: 'dns', label: '7. DNS 与网络设置' },
+  { id: 'security', label: '8. 安全注意事项' },
+  { id: 'faq', label: '9. 常见问题 FAQ' },
+  { id: 'diagram', label: '10. 原创步骤示意图' },
+];
+---
+
+<ArticleLayout
+  title={tutorial.title}
+  description={tutorial.description}
+  category={`客户端教程 · ${tutorial.searchIntent}`}
+  publishedAt="2026-12-10"
+  cluster={tutorial.cluster}
+  toc={toc}
+>
+  <section id="intro">
+    <h2>1. 软件介绍</h2>
+    <p>
+      本篇教程围绕「<strong>{tutorial.softwareName}</strong>」在 {tutorial.platforms} 环境下的部署与日常运维展开。该方案主要面向 {tutorial.protocolFocus} 等主流加密或代理传输协议生态，是当前桌面端、移动端或家庭网关环境中最具代表性的合规配置路径之一。
+    </p>
+    <p>
+      在开始配置前，建议先明确自身使用的服务端形态：若您使用的是具备独立无日志审计的商业 VPN，请重点关注断网保护（Kill Switch）与全局 TUN 加密路由；若您使用的是基于 VLESS 等协议的机场节点服务，则应把重心放在规则分流（Rule Mode）、流量倍率核对与防 DNS 污染设置上。
+    </p>
+  </section>
+
+  <section id="platforms">
+    <h2>2. 支持平台与系统环境要求</h2>
+    <p>
+      <strong>适用硬件与系统版本：</strong>{tutorial.platforms}。在部署前请确保操作系统已安装常规安全更新，并核对本地系统时钟与标准网络时间同步（误差建议控制在 30 秒以内，避免 TLS 握手直接超时）。此外，同一台终端上请勿同时开启多个互相竞争默认网关或系统代理端口的加速/代理软件。
+    </p>
+  </section>
+
+  <section id="install">
+    <h2>3. 安装方法与渠道核验</h2>
+    <p>{tutorial.installDetails}</p>
+    <p>
+      安装过程中若操作系统弹出防火墙放行、网络扩展授权或虚拟网卡驱动确认框，请确认发起方为官方签名程序后再点击允许，切勿随意关闭系统自带的安全防护机制来强行运行未知来源的可执行文件。
+    </p>
+  </section>
+
+  <section id="config">
+    <h2>4. 配置文件说明</h2>
+    <p>
+      本教程涉及的核心配置载体为：<strong>{tutorial.configFormat}</strong>。在实际使用中，配置文件通常决定三个核心行为：第一是出站节点列表（包含服务器地址、端口、认证密钥或 UUID、传输层安全参数）；第二是策略组与分流规则（决定哪些域名直连、哪些域名走加密通道）；第三是本地 DNS 解析行为与虚拟网卡路由表。
+    </p>
+    <p>
+      无论采用自动订阅拉取还是手动导入静态配置，都建议在首次导入后浏览一遍节点名称与倍率标记，确认没有异常端口监听或多余的未知远端重定向规则。
+    </p>
+  </section>
+
+  <section id="steps">
+    <h2>5. 导入与连接步骤</h2>
+    <ol>
+      {tutorial.importSteps.map((step) => (
+        <li>{step}</li>
+      ))}
+    </ol>
+    <p>
+      完成连接后，不要仅看客户端界面上的绿色“已连接”提示，建议打开浏览器访问一个常规海外技术文档页面与一个国内常用网站，交叉验证“境外能顺利打开、国内依然高速直连”的预期效果。
+    </p>
+  </section>
+
+  <section id="troubleshoot">
+    <h2>6. 常见错误排查</h2>
+    <ul>
+      {tutorial.troubleshooting.map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
+    <p>
+      如果按照上述条目排查后仍无法恢复连通，可以切换手机 4G/5G 热点进行交叉比对，快速判断问题究竟出在本地宽带路由策略还是服务端上游节点维护。
+    </p>
+  </section>
+
+  <section id="dns">
+    <h2>7. DNS 与网络设置</h2>
+    <p>{tutorial.dnsSettings}</p>
+    <p>
+      在现代浏览器（Chrome、Edge、Firefox、Safari）中，如果浏览器单独开启了内置的“安全 DNS（DoH）”且配置与本地代理客户端发生冲突，也可能引发解析缓慢或规则失效，建议根据所用客户端文档合理统一 DNS 出口。
+    </p>
+  </section>
+
+  <section id="security">
+    <h2>8. 安全注意事项与系统环境差异</h2>
+    <p>{tutorial.securityNotes}</p>
+    <p>
+      同时请养成“重要账号开启双因素认证（2FA）”、“不同服务使用独立密码”、“仅访问 HTTPS 加密站点”的基础安全习惯，不将任何单一网络工具当作绝对匿名或防病毒替代品。在实际跨平台部署时，还应充分注意不同操作系统的底层差异：桌面端（Windows / macOS）需要重点管理虚拟网卡驱动签名、系统防火墙放行以及休眠唤醒后的路由恢复；移动端（iOS / Android）则受限于系统沙盒与电池省电机制，需要分别做好外区商店账号隔离、按需连接（Connect On Demand）以及国产定制安卓系统的后台白名单锁定。
+    </p>
+    <p>
+      <strong>示例排障演示（非真实用户实测）：</strong>假设用户在完成本篇「{tutorial.softwareName}」基础配置后，发现虽然显示已连接但网页首字节加载极慢或部分应用无法联网。按照标准工程诊断思路，应依次核查四个参数：第一，本地设备 NTP 系统时钟是否与标准网络时间误差超过 30 秒；第二，是否在同一台设备上同时开启了其他 VPN、浏览器代理插件或游戏加速器导致本地端口与虚拟网卡路由表冲突；第三，在宽带 PPPoE 拨号或 5G 蜂窝网络环境下，是否需要适度下调隧道 MTU（例如由 1420 调至 1380）以消除分片丢包；第四，是否正确开启了隧道内加密 DNS（如 Fake-IP 或 DoH）防止本地运营商解析污染。逐项排除上述本地环境干扰后，即可准确判断是本地配置问题还是远端节点波动。
+    </p>
+  </section>
+
+  <section id="faq">
+    <h2>9. 常见问题（FAQ）</h2>
+    {tutorial.faqs.map((f) => (
+      <div style="margin-bottom: 0.9rem;">
+        <h3 style="margin-bottom: 0.25rem; font-size: 1.02rem;">问：{f.q}</h3>
+        <p style="margin: 0;">答：{f.a}</p>
+      </div>
+    ))}
+  </section>
+
+  <section id="diagram">
+    <h2>10. 原创操作流程示意图</h2>
+    <figure class="figure-box">
+      <img src={tutorial.figureSrc} alt={`${tutorial.softwareName} 原创操作逻辑示意图`} width="720" height="240" />
+      <figcaption class="figure-caption">
+        <strong>对应步骤：</strong>{tutorial.figureStep} ｜ <strong>适用平台：</strong>{tutorial.platforms}<br />
+        <strong>图片说明：</strong>{tutorial.figureDesc}
+      </figcaption>
+    </figure>
+
+    <h3>相关延伸阅读</h3>
+    <ul>
+      {tutorial.internalLinks.map((l) => (
+        <li>
+          <a href={l.href}>{l.label}</a> — {l.note}
+        </li>
+      ))}
+    </ul>
+  </section>
+</ArticleLayout>

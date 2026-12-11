@@ -1,0 +1,69 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import RankingTable from '../components/RankingTable.astro';
+import { ALL_SERVICES } from '../data/services';
+
+const articles = await getCollection('articles', ({ data }) => data.cluster === 'research');
+const toc = [
+  { id: 'research-topics', label: '核心研究课题' },
+  { id: 'research-articles', label: '技术研究文库' },
+  { id: 'protocol-line-dataset', label: '23家收录品牌协议与线路汇总' },
+];
+---
+
+<BaseLayout
+  title="VPN技术研究 — WireGuard、VLESS与IEPL/IPLC专线实验室 | VpnTop"
+  description="WireGuard、OpenVPN、VLESS、Reality、IEPL 与 IPLC 跨境网络传输协议深度研究，附23家品牌协议与线路参数表。"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: 'VPN技术研究', url: '/vpn-research/' },
+  ]}
+>
+  <div class="container">
+    <div class="page-shell">
+      <TableOfContents title="研究目录" items={toc} />
+      <div>
+        <nav aria-label="面包屑导航" style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+          <a href="/">首页</a> / <span>VPN技术研究</span>
+        </nav>
+
+        <div class="section-header">
+          <h1 class="section-title">VPN技术研究</h1>
+          <span class="section-subtitle">传输协议、专线拓扑与加密机制分析</span>
+        </div>
+
+        <section class="content-section" id="research-topics">
+          <div class="prose">
+            <h2>研究范围说明</h2>
+            <p>本栏目专注于网络通信协议与传输基础设施的工程解析，涵盖内核态 VPN 隧道（WireGuard / OpenVPN）、无状态应用层代理（VLESS / TLS）以及跨境专线承载（IEPL / IPLC）的技术对比。</p>
+          </div>
+        </section>
+
+        <section class="content-section" id="research-articles">
+          <div class="cards-grid-2">
+            {articles.map((a) => (
+              <ArticleCard
+                tag={a.data.category}
+                tagType="vpn"
+                title={a.data.title}
+                description={a.data.description}
+                href={`/articles/${a.id}/`}
+                date={a.data.publishedAt}
+              />
+            ))}
+          </div>
+        </section>
+
+        <section class="content-section" id="protocol-line-dataset">
+          <div class="section-header">
+            <h2 class="section-title">23家收录品牌协议与线路参数对照（VLESS / IEPL / IPLC）</h2>
+          </div>
+          <RankingTable services={ALL_SERVICES} />
+        </section>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

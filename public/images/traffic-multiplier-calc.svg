@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200" fill="none">
+  <rect width="720" height="200" rx="14" fill="#0A1628"/>
+  <rect x="30" y="38" width="200" height="110" rx="8" fill="#162B50" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="130" y="72" text-anchor="middle" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="13" font-weight="700">套餐标称月流量</text>
+  <text x="130" y="102" text-anchor="middle" fill="#00D2B8" font-family="system-ui, sans-serif" font-size="18" font-weight="800">例如 200 GB</text>
+  <text x="130" y="126" text-anchor="middle" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">账面每月可用额度</text>
+
+  <rect x="260" y="38" width="200" height="110" rx="8" fill="#0F1F3D" stroke="#00D2B8" stroke-width="1.5"/>
+  <text x="360" y="72" text-anchor="middle" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="13" font-weight="700">节点计费倍率</text>
+  <text x="360" y="102" text-anchor="middle" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="16" font-weight="700">0.5x / 1x / 2x / 3x</text>
+  <text x="360" y="126" text-anchor="middle" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">按实际传输量乘以倍率扣减</text>
+
+  <rect x="490" y="38" width="200" height="110" rx="8" fill="#162B50" stroke="#00D2B8" stroke-width="1.5"/>
+  <text x="590" y="72" text-anchor="middle" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="13" font-weight="700">折算实际可用流量</text>
+  <text x="590" y="102" text-anchor="middle" fill="#00D2B8" font-family="system-ui, sans-serif" font-size="16" font-weight="700">200 ÷ 2x = 100 GB</text>
+  <text x="590" y="126" text-anchor="middle" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">选型前务必核实节点倍率</text>
+
+  <path d="M230 93H260M460 93H490" stroke="#00D2B8" stroke-width="2"/>
+  <text x="360" y="180" text-anchor="middle" fill="#64748B" font-family="system-ui, sans-serif" font-size="11">VpnTop 原创计算示意图 · 流量倍率对实际可用额度的影响</text>
+</svg>

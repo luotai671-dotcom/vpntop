@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TableOfContents from '../../components/TableOfContents.astro';
+import DisclosureBanner from '../../components/DisclosureBanner.astro';
+import { ALL_SERVICES, type AirportService } from '../../data/services';
+import { getBrandExtendedContent } from '../../data/brandContent';
+
+export function getStaticPaths() {
+  return ALL_SERVICES.map((service) => ({
+    params: { slug: `${service.id}-review` },
+    props: { service },
+  }));
+}
+
+interface Props {
+  service: AirportService;
+}
+
+const { service } = Astro.props;
+const content = getBrandExtendedContent(service);
+
+const toc = content.reviewSections.map((sec) => ({
+  id: sec.id,
+  label: sec.title,
+}));
+---
+
+<BaseLayout
+  title={`${service.name} 深度评测（${service.startingPrice} / ${service.lineType}）| VpnTop`}
+  description={`${service.name} 原创深度评测：涵盖基础套餐与价格、${service.lineType} 线路分析、${service.protocol} 协议说明、预算建议、隐私核验与商业披露。`}
+  articleSchema={{
+    headline: `${service.name} 深度评测：套餐价格、${service.lineType} 线路与 ${service.protocol} 架构评估`,
+    description: `${service.name} 独立深度评测与商业披露。`,
+    datePublished: service.lastVerified,
+  }}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: 'VPN品牌评测', url: '/vpn-reviews/' },
+    { name: `${service.name} 深度分析`, url: service.reviewUrl },
+  ]}
+>
+  <div class="container">
+    <div class="page-shell">
+      <TableOfContents title="评测目录" items={toc} />
+      <article class="prose" data-pagefind-body>
+        <nav aria-label="面包屑导航" style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+          <a href="/">首页</a> / <a href="/vpn-reviews/">VPN品牌评测</a> / <span>{service.name} 深度分析</span>
+        </nav>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 0.75rem;">
+          <span class="card-tag airport-tag">代理品牌深度评测</span>
+          <span class="rank-pill top-rank">本站展示顺序 #{service.displayOrder}</span>
+          <span class="card-tag">{content.tierLabel}</span>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">核验日期：{service.lastVerified}</span>
+        </div>
+
+        <h1>{service.name} 深度评测：套餐价格、{service.lineType} 线路与 {service.protocol} 架构评估</h1>
+        <DisclosureBanner variant="disclosure" />
+
+        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-bottom: 1.5rem; padding: 1rem; background: var(--bg-page); border-radius: 8px; border: 1px solid var(--border-light);">
+          <span><strong>起步价：</strong>{service.startingPrice}</span>
+          <span><strong>线路：</strong>{service.lineType}</span>
+          <span><strong>协议：</strong><code>{service.protocol}</code></span>
+          <span>
+            <strong>优惠码：</strong>
+            {service.couponCode === '无' ? (
+              '无'
+            ) : (
+              <button type="button" class="coupon-copy-btn" data-copy={service.couponCode}>
+                {service.couponCode}
+              </button>
+            )}
+          </span>
+          <div style="margin-left: auto; display: flex; flex-wrap: wrap; gap: 0.5rem;">
+            <a href={service.profileUrl} class="btn btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.84rem;">品牌档案</a>
+            <a
+              href={`/go.html?id=${service.id}`}
+              target="_blank"
+              rel="nofollow sponsored noopener noreferrer"
+              class="btn btn-primary"
+              style="padding: 0.4rem 0.8rem; font-size: 0.84rem;"
+            >
+              官方入口 ↗
+            </a>
+          </div>
+        </div>
+
+        {content.reviewSections.map((sec) => (
+          <section id={sec.id}>
+            <h2>{sec.title}</h2>
+            {sec.paragraphs.map((p) => (
+              <p>{p}</p>
+            ))}
+            {sec.id === 'sec-3-line' && (
+              <figure class="figure-box">
+                <img src="/images/iepl-iplc-topology.svg" alt="VpnTop 专线传输结构示意图" width="720" height="260" />
+                <figcaption class="figure-caption">
+                  <strong>示意图说明：</strong>VpnTop 原创通用专线链路结构图，展示入口接入、专线传输与落地出口的逻辑关系，非 {service.name} 实测节点图。
+                </figcaption>
+              </figure>
+            )}
+            {sec.id === 'sec-13-links' && (
+              <ul>
+                {content.internalLinks.map((link) => (
+                  <li>
+                    <a href={link.href}>{link.label}</a> — {link.context}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))}
+      </article>
+    </div>
+  </div>
+</BaseLayout>
